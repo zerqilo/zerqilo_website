@@ -39,20 +39,24 @@ a{text-decoration:none;color:inherit}
   background:#fff;border-bottom:1px solid var(--line);
 }
 .header-inner{
-  min-height:104px;display:flex;align-items:center;gap:34px;
+  min-height:104px;display:flex;align-items:center;gap:16px;
 }
-.brand{min-width:300px}
+.mobile-menu-toggle{display:none}
+.brand{flex:0 0 260px;min-width:0}
 .brand-main{
   font-size:48px;font-weight:900;letter-spacing:2px;
   line-height:.95;color:var(--navy);
 }
 .brand-main span{color:#149447}
 .brand-sub{font-size:18px;margin-top:7px;color:#17324a}
-.nav{
-  display:flex;align-items:center;gap:28px;flex:1;
+.header-brand-row{display:contents}
+.header-nav{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex:1 1 0;min-width:0;
   white-space:nowrap;
 }
-.nav a{font-size:16px;font-weight:600}
+.nav,.mobile-actions{display:contents}
+.header-nav a{flex:0 0 auto;font-size:16px;font-weight:600}
 .nav a:not(.pill):hover{color:var(--blue)}
  button:hover{background:#eaf4ff;color:var(--blue);} 
 .pill{
@@ -60,6 +64,7 @@ a{text-decoration:none;color:inherit}
   padding:15px 22px;border-radius:10px;color:#fff!important;
   font-weight:800!important;
 }
+.header-nav .pill{padding-right:12px;padding-left:12px}
 .login,.create{background:#1264a3}
 .call{background:#19a64a}
 .whatsapp{background:#0b9140}
@@ -126,8 +131,8 @@ a{text-decoration:none;color:inherit}
 
 .hero-visual{
   position:relative;min-height:628px;
-  background-image:url("hero-living-room.jpg");
-  background-size:cover;background-position:center;
+  background-image:url("zerqilo_hero_living_room.jpg");
+  background-size:cover;background-position:right center;
 }
 .hero-visual:after{
   content:"";position:absolute;inset:0;
@@ -140,8 +145,9 @@ a{text-decoration:none;color:inherit}
 .section-head{text-align:center;margin-bottom:38px}
 .section-head h2{font-size:40px;color:var(--navy);margin-bottom:8px}
 .section-head p{font-size:18px;color:var(--muted)}
-.services-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
-.service-card{
+.services-grid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+#zerqilo-services-list{display:flex;gap:18px;width:max-content}
+.service-card{flex:0 0 240px;scroll-snap-align:start;
   border:1px solid var(--line);border-radius:18px;padding:26px;
   background:#fff;box-shadow:0 8px 25px rgba(7,59,99,.05);
   transition:.2s;
@@ -192,23 +198,28 @@ footer{background:#052e4d;color:#d9e7f1;padding:30px 0}
   width:100%;padding:11px;margin-top:8px;border:1px solid #ddd;
   border-radius:9px;background:#fff;cursor:pointer
 }
+.auth-link{
+  width:100%;padding:8px 0;margin-top:8px;border:0;
+  background:transparent;color:var(--blue);font:inherit;
+  font-weight:700;cursor:pointer;text-align:center;text-decoration:underline
+}
+.auth-link:disabled{opacity:.6;cursor:wait;text-decoration:none}
 
 @media(max-width:600px){
 
   html{
     width:100%;
-    min-width:100vw;
+    min-width:0;
     margin:0;
     padding:0;
   }
 
   body{
     width:100%;
-    min-width:100vw;
+    min-width:0;
     max-width:none;
     margin:0;
     padding:0;
-    overflow-x:hidden;
   }
 
   .site-header,
@@ -217,8 +228,8 @@ footer{background:#052e4d;color:#d9e7f1;padding:30px 0}
   .section,
   .contact,
   footer{
-    width:100vw;
-    max-width:100vw;
+    width:100%;
+    max-width:100%;
   }
 
   .container{
@@ -231,12 +242,20 @@ footer{background:#052e4d;color:#d9e7f1;padding:30px 0}
 @media screen and (max-width: 768px) {
     .header-inner {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         padding: 15px 0;
-        gap: 15px;
+        gap: 10px;
+    }
+
+    .header-brand-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
     }
     
     .brand {
+        flex: 0 1 auto;
         min-width: auto;
     }
     
@@ -244,10 +263,77 @@ footer{background:#052e4d;color:#d9e7f1;padding:30px 0}
         font-size: 36px;
     }
     
+    .mobile-menu-toggle {
+        display: inline-flex;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 5px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        cursor: pointer;
+    }
+
+    .mobile-menu-toggle span {
+        width: 21px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--navy);
+    }
+
+    .header-nav {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+    }
+
     .nav {
-        flex-wrap: wrap;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
         gap: 10px;
         white-space: normal;
+    }
+
+    .nav.is-open {
+        display: flex;
+    }
+
+    .nav a {
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 15px;
+        white-space: normal;
+    }
+
+    .mobile-actions {
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 2px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .mobile-actions .pill {
+        flex: 0 0 auto;
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px 4px;
+        border-radius: 8px;
+        font-size: clamp(10px, 2.8vw, 12px);
+        line-height: 1.1;
+        white-space: nowrap;
     }
 
     .hero-inner {
@@ -267,20 +353,23 @@ footer{background:#052e4d;color:#d9e7f1;padding:30px 0}
         min-height: 250px;
     }
 
-   .services-grid {
-    display: flex;
-    flex-direction: row;
-    overflow-x: auto;
-    gap: 16px;
-}
+    .services-grid {
+        display:flex;
+        flex-direction:row;
+        overflow-x:auto;
+        gap:14px;
+    }
 
-#zerqilo-services-list {
-    display: contents;
-}
+    #zerqilo-services-list {
+        display:flex;
+        gap:14px;
+        width:max-content;
+    }
 
-.service-card {
-    flex: 0 0 220px;
-}
+    .service-card {
+        flex:0 0 220px;
+    }
+
     .trust-grid {
         grid-template-columns: 1fr;
     }
@@ -288,6 +377,7 @@ footer{background:#052e4d;color:#d9e7f1;padding:30px 0}
     .trust-item {
         border-right: none;
         border-bottom: 1px solid var(--line);
+        min-width: 0;
     }
 
     .why-grid {
@@ -299,6 +389,78 @@ footer{background:#052e4d;color:#d9e7f1;padding:30px 0}
         align-items: flex-start;
     }
 }
+
+@media (min-width: 769px) and (max-width: 1250px) {
+  .header-inner {
+    gap: 18px;
+  }
+
+  .brand {
+    flex-basis: 220px;
+  }
+
+  .brand-main {
+    font-size: 40px;
+  }
+
+  .header-nav {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    white-space: normal;
+  }
+
+  .header-nav a {
+    font-size: 14px;
+  }
+
+  .header-nav .pill {
+    padding: 10px 12px;
+  }
+}
+
+
+/* ZERQILO 2050 — transparent glass surfaces + motion */
+:root{--glass:rgba(255,255,255,.68);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.72);--cyan:#00d9ff;--deep:#062e50}
+body{
+  background:linear-gradient(135deg,rgba(232,247,255,.88),rgba(247,251,255,.72)),url("zerqilo_hero_living_room.jpg") center/cover fixed;
+  background-color:#eaf6ff;
+}
+.site-header{background:rgba(255,255,255,.76);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.8);box-shadow:0 8px 30px rgba(4,45,76,.06)}
+.trust{background:rgba(226,245,255,.64);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.trust-item{border-color:rgba(36,141,195,.14)}
+.trust-icon{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(0,125,190,.09)}
+.section{background:rgba(244,250,255,.46);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.section.why{background:rgba(220,240,252,.54)}
+.section-head h2{text-shadow:0 2px 18px rgba(4,74,117,.08)}
+.why-card{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 34px rgba(7,59,99,.07);transition:transform .35s ease,box-shadow .35s ease}
+.why-card:hover{transform:translateY(-6px);box-shadow:0 20px 42px rgba(0,143,204,.14)}
+.contact{background:linear-gradient(110deg,rgba(4,52,91,.94),rgba(0,119,190,.88));backdrop-filter:blur(20px)}
+footer{background:rgba(3,35,61,.96)}
+.hero{background:linear-gradient(rgba(8,20,35,.35),rgba(8,20,35,.35)),url("zerqilo_hero_living_room.jpg") center/cover no-repeat;}
+.hero-copy{animation:zerqiloRise .85s cubic-bezier(.2,.7,.2,1) both}
+.hero-visual{background-image:linear-gradient(90deg,rgba(3,53,91,.18),rgba(0,15,32,.04)),url("zerqilo_hero_living_room.jpg");background-size:cover;background-position:center;}
+.hero-visual:after{background:linear-gradient(90deg,rgba(0,94,151,.18),transparent 40%)}
+.hero-visual:before{content:"";position:absolute;inset:8%;border:1px solid rgba(0,224,255,.22);border-radius:28px;box-shadow:inset 0 0 36px rgba(0,210,255,.08),0 0 35px rgba(0,190,255,.12);pointer-events:none;animation:zerqiloPulse 5s ease-in-out infinite}
+.service-card{padding:0 0 22px;overflow:hidden;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 34px rgba(7,59,99,.08);transition:transform .32s ease,box-shadow .32s ease,border-color .32s ease;animation:zerqiloRise .65s both}
+.service-card:hover{transform:translateY(-8px) scale(1.015);border-color:rgba(0,190,255,.5);box-shadow:0 22px 45px rgba(0,127,191,.18)}
+.service-photo{width:100%;height:155px;display:block;object-fit:cover;background:linear-gradient(135deg,#dff5ff,#a9d8f0);}
+.service-card h3,.service-card p,.service-card strong,.service-card small,.service-card button{margin-left:20px;margin-right:20px}
+.service-card h3{margin-top:17px}
+.service-card p{min-height:42px;margin-bottom:10px}
+.service-card strong,.service-card small{display:inline-block;margin-top:7px}
+.service-card button{margin-top:14px;padding:11px 16px;border:0;border-radius:10px;background:linear-gradient(100deg,#0878c9,#00a5db);color:white;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,133,202,.2);transition:transform .2s,filter .2s}
+.service-card button:hover{background:linear-gradient(100deg,#075f9e,#0088bb);color:#fff;transform:translateY(-2px);filter:brightness(1.08)}
+#zerqilo-services-list{align-items:stretch}
+.mini-icon{background:rgba(255,255,255,.13);border-color:rgba(0,225,255,.45);box-shadow:0 0 18px rgba(0,205,255,.12);transition:transform .3s,box-shadow .3s}
+.mini:hover .mini-icon{transform:translateY(-5px);box-shadow:0 0 26px rgba(0,225,255,.32)}
+.pill,.hero-cta{transition:transform .22s,box-shadow .22s,filter .22s}
+.pill:hover,.hero-cta:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 12px 28px rgba(0,130,200,.22)}
+@keyframes zerqiloRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes zerqiloPulse{0%,100%{opacity:.55;box-shadow:inset 0 0 25px rgba(0,210,255,.04),0 0 20px rgba(0,190,255,.07)}50%{opacity:1;box-shadow:inset 0 0 40px rgba(0,210,255,.1),0 0 35px rgba(0,190,255,.16)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:768px){body{background-attachment:scroll}.service-card{flex-basis:220px}.service-photo{height:135px}.trust{backdrop-filter:none}}
+
 </style>
 </head>
 
@@ -306,22 +468,42 @@ footer{background:#052e4d;color:#d9e7f1;padding:30px 0}
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="#">
-      <div class="brand-main">ZERQI<span>LO</span></div>
-      <div class="brand-sub">Home Cleaning Services</div>
-    </a>
+    <div class="header-brand-row">
+      <a class="brand" href="#">
+        <div class="brand-main">ZERQI<span>LO</span></div>
+        <div class="brand-sub">Home Cleaning Services</div>
+      </a>
 
-    <nav class="nav">
-     <a href="#services" onclick="toggleZerqiloServices(); return false;">Services</a> 
-      <a href="#why">Why ZERQILO</a>
-      <a href="#booking">Book Now</a>
-      <a href="#contact">Contact</a>
-<a href="#" onclick="zerqiloShowMyBookings(); return false;">My Bookings</a>
-      <a href="#" class="pill login" onclick="zerqiloShowAuth('login');return false;">Login</a>
-      <a href="#" class="pill create" onclick="zerqiloShowAuth('signup');return false;">Create Account</a>
-      <a href="tel:+919503140757" class="pill call">☎ Call Now</a>
-      <a href="https://wa.me/919503140757" target="_blank" class="pill whatsapp">◉ WhatsApp</a>
-    </nav>
+      <button
+        id="zerqilo-mobile-menu-button"
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-controls="zerqilo-mobile-nav"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="header-nav">
+      <nav class="nav" id="zerqilo-mobile-nav">
+        <a href="#services" onclick="toggleZerqiloServices(); return false;">Services</a>
+        <a href="#why">Why ZERQILO</a>
+        <a href="#booking">Book Now</a>
+        <a href="#contact">Contact</a>
+        <a href="#" onclick="zerqiloShowMyBookings(); return false;">My Bookings</a>
+      </nav>
+
+      <div class="mobile-actions">
+        <a href="#" class="pill login" onclick="zerqiloShowAuth('login');return false;">Login</a>
+        <a href="#" class="pill create" onclick="zerqiloShowAuth('signup');return false;">Create Account</a>
+        <a href="tel:+919503140757" class="pill call">☎ Call Now</a>
+        <a href="https://wa.me/919503140757" target="_blank" class="pill whatsapp">◉ WhatsApp</a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -434,24 +616,85 @@ footer{background:#052e4d;color:#d9e7f1;padding:30px 0}
     <input id="zerqiloName" type="text" placeholder="Full Name" style="display:none">
     <input id="zerqiloEmail" type="email" placeholder="Email Address">
     <input id="zerqiloPassword" type="password" placeholder="Password">
+    <input id="zerqiloNewPassword" type="password" placeholder="New Password" autocomplete="new-password" style="display:none">
+    <input id="zerqiloConfirmPassword" type="password" placeholder="Confirm New Password" autocomplete="new-password" style="display:none">
 
-    <button class="auth-primary" onclick="zerqiloSubmitAuth()">Continue</button>
+    <button
+      id="zerqiloResendVerification"
+      class="auth-link"
+      type="button"
+      onclick="zerqiloResendVerificationEmail()"
+      style="display:none"
+    >Resend Verification Email</button>
+
+    <button
+      id="zerqiloForgotPassword"
+      class="auth-link"
+      type="button"
+      onclick="zerqiloShowAuth('forgot-password')"
+      style="display:none"
+    >Forgot Password?</button>
+
+    <button id="zerqiloSubmitAuthButton" class="auth-primary" onclick="zerqiloSubmitAuth()">Continue</button>
+    <button
+      id="zerqiloResetPasswordButton"
+      class="auth-primary"
+      type="button"
+      onclick="zerqiloRequestPasswordReset()"
+      style="display:none"
+    >Send Reset Link</button>
+    <button
+      id="zerqiloUpdatePasswordButton"
+      class="auth-primary"
+      type="button"
+      onclick="zerqiloUpdatePassword()"
+      style="display:none"
+    >Update Password</button>
     <button class="auth-close" onclick="zerqiloCloseAuth()">Close</button>
 
-    <p id="zerqiloAuthMessage" style="margin-top:12px;font-size:14px"></p>
+    <p id="zerqiloAuthMessage" role="status" aria-live="polite" style="margin-top:12px;font-size:14px"></p>
   </div>
 </div>
 
 <script>
 let zerqiloAuthMode = "login";
+let zerqiloVerificationResendInProgress = false;
+let zerqiloAuthSubmissionInProgress = false;
+let zerqiloPasswordUpdateInProgress = false;
+const ZERQILO_AUTH_REDIRECT_URL = "https://zerqilo.github.io/zerqilo_website/";
 
 function zerqiloShowAuth(mode){
+  const isLogin = mode === "login";
+  const isSignup = mode === "signup";
+  const isForgotPassword = mode === "forgot-password";
+  const isPasswordRecovery = mode === "password-recovery";
+
   zerqiloAuthMode = mode;
   document.getElementById("zerqiloAuthModal").style.display = "flex";
   document.getElementById("zerqiloAuthTitle").textContent =
-    mode === "login" ? "Login to ZERQILO" : "Create ZERQILO Account";
+    isLogin ? "Login to ZERQILO" :
+    isSignup ? "Create ZERQILO Account" :
+    isForgotPassword ? "Reset Your Password" : "Choose a New Password";
   document.getElementById("zerqiloName").style.display =
-    mode === "signup" ? "block" : "none";
+    isSignup ? "block" : "none";
+  document.getElementById("zerqiloEmail").style.display =
+    isPasswordRecovery ? "none" : "block";
+  document.getElementById("zerqiloPassword").style.display =
+    isLogin || isSignup ? "block" : "none";
+  document.getElementById("zerqiloNewPassword").style.display =
+    isPasswordRecovery ? "block" : "none";
+  document.getElementById("zerqiloConfirmPassword").style.display =
+    isPasswordRecovery ? "block" : "none";
+  document.getElementById("zerqiloResendVerification").style.display =
+    isLogin ? "block" : "none";
+  document.getElementById("zerqiloForgotPassword").style.display =
+    isLogin ? "block" : "none";
+  document.getElementById("zerqiloSubmitAuthButton").style.display =
+    isLogin || isSignup ? "block" : "none";
+  document.getElementById("zerqiloResetPasswordButton").style.display =
+    isForgotPassword ? "block" : "none";
+  document.getElementById("zerqiloUpdatePasswordButton").style.display =
+    isPasswordRecovery ? "block" : "none";
   document.getElementById("zerqiloAuthMessage").textContent = "";
 }
 
@@ -460,53 +703,248 @@ function zerqiloCloseAuth(){
 }
 
 async function zerqiloSubmitAuth(){
+  if(zerqiloAuthSubmissionInProgress) return;
+
   const email = document.getElementById("zerqiloEmail").value.trim();
   const password = document.getElementById("zerqiloPassword").value;
   const name = document.getElementById("zerqiloName").value.trim();
   const message = document.getElementById("zerqiloAuthMessage");
+  const submitButton = document.getElementById("zerqiloSubmitAuthButton");
+  const isSignup = zerqiloAuthMode === "signup";
 
   if(!email || !password){
     message.textContent = "Please enter email and password.";
     return;
   }
 
-  message.textContent = "Please wait...";
+  if(isSignup && !name){
+    message.textContent = "Please enter your full name.";
+    return;
+  }
 
-  if(zerqiloAuthMode === "signup"){
-    if(!name){
-      message.textContent = "Please enter your full name.";
-      return;
+  const getErrorMessage = (error, requestFailed = false) => {
+    const detail = String(error?.message || error?.code || "");
+    const normalized = detail.toLowerCase();
+
+    if(!isSignup &&
+       (normalized.includes("email not confirmed") ||
+        normalized.includes("email_not_confirmed"))){
+      return "Please verify your email before logging in. Use Resend Verification Email to request another link.";
     }
 
-    
-    const {error} = await supabaseClient.auth.signUp({
-  email,
-  password,
-  options:{
-    data:{full_name:name},
-    emailRedirectTo:"https://zerqilo.github.io/zerqilo_website/"
+    if(!isSignup &&
+       (normalized.includes("invalid login credentials") ||
+        normalized.includes("invalid_credentials"))){
+      return "Email or password is incorrect.";
+    }
+
+    if(isSignup &&
+       (normalized.includes("already registered") ||
+        normalized.includes("user already exists"))){
+      return "An account with this email already exists. Please log in or reset your password.";
+    }
+
+    if(requestFailed){
+      if(/network|fetch|timeout|timed out|connection/.test(normalized)){
+        return "A network error interrupted the request. Check your connection and try again.";
+      }
+
+      return `Unable to ${isSignup ? "create your account" : "log in"} right now. Please try again.`;
+    }
+
+    return detail ||
+      `Unable to ${isSignup ? "create your account" : "log in"}. Please try again.`;
+  };
+
+  zerqiloAuthSubmissionInProgress = true;
+  submitButton.disabled = true;
+  submitButton.textContent = "Please wait...";
+  message.textContent = "Please wait...";
+
+  try{
+    if(isSignup){
+      const {error} = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options:{
+          data:{full_name:name},
+          emailRedirectTo:ZERQILO_AUTH_REDIRECT_URL
+        }
+      });
+
+      if(error){
+        message.textContent = getErrorMessage(error);
+        return;
+      }
+
+      message.textContent =
+        "Account created. Please check your email for confirmation.";
+    }else{
+      const {error} = await supabaseClient.auth.signInWithPassword({
+        email,password
+      });
+
+      if(error){
+        message.textContent = getErrorMessage(error);
+        return;
+      }
+
+      message.textContent = "Login successful.";
+      setTimeout(zerqiloCloseAuth,1000);
+    }
+  }catch(error){
+    console.error("ZERQILO authentication request failed:", error);
+    message.textContent = getErrorMessage(error, true);
+  }finally{
+    zerqiloAuthSubmissionInProgress = false;
+    submitButton.disabled = false;
+    submitButton.textContent = "Continue";
   }
-});
+}
+
+async function zerqiloRequestPasswordReset(){
+  const emailInput = document.getElementById("zerqiloEmail");
+  const resetButton = document.getElementById("zerqiloResetPasswordButton");
+  const message = document.getElementById("zerqiloAuthMessage");
+  const email = emailInput.value.trim();
+
+  if(!email){
+    message.textContent = "Enter your email address to request a password reset.";
+    emailInput.focus();
+    return;
+  }
+
+  if(!emailInput.checkValidity()){
+    message.textContent = "Enter a valid email address.";
+    emailInput.focus();
+    return;
+  }
+
+  resetButton.disabled = true;
+  resetButton.textContent = "Sending...";
+  message.textContent = "Requesting password reset...";
+
+  try{
+    const {error} = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo:ZERQILO_AUTH_REDIRECT_URL
+    });
 
     if(error){
-      message.textContent = error.message;
+      console.error("Password reset request error:", error);
+      message.textContent = "Unable to request a password reset. " + error.message;
       return;
     }
 
     message.textContent =
-      "Account created. Please check your email for confirmation.";
-  }else{
-    const {error} = await supabaseClient.auth.signInWithPassword({
-      email,password
-    });
+      "If an account exists for this email, password reset instructions have been sent.";
+  }catch(error){
+    console.error("Password reset request failed:", error);
+    const detail = error instanceof Error ? error.message : String(error);
+    message.textContent = "Unable to request a password reset. " + detail;
+  }finally{
+    resetButton.disabled = false;
+    resetButton.textContent = "Send Reset Link";
+  }
+}
+
+async function zerqiloUpdatePassword(){
+  if(zerqiloPasswordUpdateInProgress) return;
+
+  const newPasswordInput = document.getElementById("zerqiloNewPassword");
+  const confirmPasswordInput = document.getElementById("zerqiloConfirmPassword");
+  const updateButton = document.getElementById("zerqiloUpdatePasswordButton");
+  const message = document.getElementById("zerqiloAuthMessage");
+  const password = newPasswordInput.value;
+  const confirmPassword = confirmPasswordInput.value;
+
+  if(!password || !confirmPassword){
+    message.textContent = "Enter and confirm your new password.";
+    return;
+  }
+
+  if(password !== confirmPassword){
+    message.textContent = "The new passwords do not match.";
+    confirmPasswordInput.focus();
+    return;
+  }
+
+  zerqiloPasswordUpdateInProgress = true;
+  updateButton.disabled = true;
+  updateButton.textContent = "Updating...";
+  message.textContent = "Updating your password...";
+
+  try{
+    const {error} = await supabaseClient.auth.updateUser({password});
 
     if(error){
-      message.textContent = error.message;
+      console.error("Password update error:", error);
+      message.textContent = "Unable to update your password. " + error.message;
       return;
     }
 
-    message.textContent = "Login successful.";
-    setTimeout(zerqiloCloseAuth,1000);
+    newPasswordInput.value = "";
+    confirmPasswordInput.value = "";
+    message.textContent = "Your password was updated successfully.";
+  }catch(error){
+    console.error("Password update failed:", error);
+    const detail = error instanceof Error ? error.message : String(error);
+    message.textContent = "Unable to update your password. " + detail;
+  }finally{
+    zerqiloPasswordUpdateInProgress = false;
+    updateButton.disabled = false;
+    updateButton.textContent = "Update Password";
+  }
+}
+
+async function zerqiloResendVerificationEmail(){
+  if(zerqiloVerificationResendInProgress) return;
+
+  const emailInput = document.getElementById("zerqiloEmail");
+  const resendButton = document.getElementById("zerqiloResendVerification");
+  const message = document.getElementById("zerqiloAuthMessage");
+  const email = emailInput.value.trim();
+
+  if(!email){
+    message.textContent = "Enter your registered email address above.";
+    emailInput.focus();
+    return;
+  }
+
+  if(!emailInput.checkValidity()){
+    message.textContent = "Enter a valid registered email address.";
+    emailInput.focus();
+    return;
+  }
+
+  zerqiloVerificationResendInProgress = true;
+  resendButton.disabled = true;
+  resendButton.textContent = "Sending...";
+  message.textContent = "Sending verification email...";
+
+  try{
+    const {error} = await supabaseClient.auth.resend({
+      type:"signup",
+      email,
+      options:{emailRedirectTo:ZERQILO_AUTH_REDIRECT_URL}
+    });
+
+    if(error){
+      console.error("Verification email resend error:", error);
+      message.textContent =
+        "Could not resend verification email. " + error.message;
+      return;
+    }
+
+    message.textContent =
+      "If this address has an unverified account, a verification email has been sent. Check your inbox and spam folder.";
+  }catch(error){
+    console.error("Verification email resend failed:", error);
+    const detail = error instanceof Error ? error.message : String(error);
+    message.textContent = "Unable to resend verification email. " + detail;
+  }finally{
+    zerqiloVerificationResendInProgress = false;
+    resendButton.disabled = false;
+    resendButton.textContent = "Resend Verification Email";
   }
 }
 
@@ -528,11 +966,76 @@ async function zerqiloSyncCustomerProfile(user){
 }
 
 supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event === "PASSWORD_RECOVERY"){
+    zerqiloShowAuth("password-recovery");
+    document.getElementById("zerqiloAuthMessage").textContent =
+      "Enter and confirm your new password.";
+  }
+
   if(event === "SIGNED_IN" && session?.user){
     setTimeout(()=>zerqiloSyncCustomerProfile(session.user),0);
   }
 });
-  async function loadZerqiloServices() {
+  
+function getZerqiloServiceImage(serviceName){
+  const name=String(serviceName||"").toLowerCase();
+  const images=[
+    {match:/^sofa cleaning$/,url:"https://images.pexels.com/photos/4401538/pexels-photo-4401538.jpeg?auto=compress&cs=tinysrgb&w=900",alt:"Upholstery vacuum nozzle cleaning a sofa cushion."},
+    {match:/^mattress cleaning$/,url:"https://images.pexels.com/photos/14675103/pexels-photo-14675103.jpeg?auto=compress&cs=tinysrgb&w=900",alt:"Professional cleaner vacuuming a mattress at home."},
+    {match:/^carpet cleaning$/,url:"https://images.pexels.com/photos/9462139/pexels-photo-9462139.jpeg?auto=compress&cs=tinysrgb&w=900",alt:"Vacuum cleaner removing dust from a carpet."},
+    {match:/^occupied flat cleaning$/,url:"https://images.pexels.com/photos/6195275/pexels-photo-6195275.jpeg?auto=compress&cs=tinysrgb&w=900",alt:"Professional cleaner vacuuming a furnished living room."},
+    {match:/^vacant flat cleaning$/,url:"https://images.pexels.com/photos/9462135/pexels-photo-9462135.jpeg?auto=compress&cs=tinysrgb&w=900",alt:"Cleaner vacuuming the floor of a mostly empty room."},
+    {match:/^bathroom cleaning$/,url:"https://images.pexels.com/photos/9462650/pexels-photo-9462650.jpeg?auto=compress&cs=tinysrgb&w=900",alt:"Cleaner scrubbing bathroom tiles and a bathtub."},
+    {match:/^kitchen deep cleaning$/,url:"https://images.pexels.com/photos/9462303/pexels-photo-9462303.jpeg?auto=compress&cs=tinysrgb&w=900",alt:"Cleaner wiping the inside of a kitchen oven."}
+  ];
+  const found=images.find(item=>item.match.test(name));
+  return found || {
+    url:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=85",
+    alt:`${serviceName} professional cleaning service`
+  };
+}
+
+function getZerqiloServiceOptions(data) {
+  if (data.name === "Sofa Cleaning") {
+    return [
+      { name: "Regular Sofa", description: "Professional cleaning for regular sofa seats.", price: 130, unit: "per seat" },
+      { name: "Poppy", description: "Deep cleaning for Poppy sofa seats.", price: 75, unit: "per seat" },
+      { name: "Lounger", description: "Cleaning for 3-seater lounger.", price: 300, unit: "per 3-seater" },
+      { name: "Cumbed Sofa", description: "Professional cleaning for Cumbed sofa.", price: 150, unit: "per seat" },
+      { name: "Official Chair", description: "Professional cleaning for official chair.", price: 200, unit: "per chair" },
+      { name: "Dining Chair", description: "Professional cleaning for dining chair.", price: 75, unit: "per chair" },
+      { name: "Back Bed", description: "Cleaning for back bed.", price: 300, unit: "per head" },
+      { name: "Up to 5 Cushions", description: "Cleaning of up to 5 cushions.", price: 150, unit: "per set" }
+    ];
+  }
+
+  if (data.name === "Mattress Cleaning") {
+    return [
+      { name: "Single Mattress", description: "Professional cleaning for single mattress.", price: 250, unit: "per mattress" },
+      { name: "Double Mattress", description: "Professional cleaning for double mattress.", price: 500, unit: "per mattress" },
+      { name: "King Size Mattress", description: "Professional cleaning for king size mattress.", price: 700, unit: "per mattress" }
+    ];
+  }
+
+  if (data.name === "Carpet Cleaning") {
+    return [
+      { name: "Extra Small", description: "Up to 25 sq.ft.", price: 399, unit: "per carpet" },
+      { name: "Small", description: "26–50 sq.ft.", price: 559, unit: "per carpet" },
+      { name: "Medium", description: "51–100 sq.ft.", price: 799, unit: "per carpet" },
+      { name: "Large", description: "101–150 sq.ft.", price: 949, unit: "per carpet" },
+      { name: "Extra Large", description: "151–200 sq.ft.", price: 1199, unit: "per carpet" }
+    ];
+  }
+
+  return [{
+    name: data.name,
+    description: data.description || "Professional cleaning service.",
+    price: Number(data.price) || 0,
+    unit: data.unit || "per service"
+  }];
+}
+
+async function loadZerqiloServices() {
   const list = document.getElementById("zerqilo-services-list");
 
   if (!list) return;
@@ -549,36 +1052,87 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
     return;
   }
 
-  list.innerHTML = data.map(service => `
-    <article class="service-card">
-      <div class="service-icon">🧹</div>
-      <h3>${service.name}</h3>
-      <p>${service.description || ""}</p>
-     ${service.price ? `<strong>₹${service.price}</strong>` : ""}
-${service.unit ? `<small>${service.unit}</small>` : ""} 
-      <br>
-      <button type="button" onclick="startBooking('${service.id}')">
-        Book Now
-      </button>
-    </article>
-  `).join("");
+  if (!Array.isArray(data)) {
+    list.innerHTML = "<p>Services load होत नाहीत.</p>";
+    return;
+  }
+
+  list.innerHTML = data.map(service => {
+    const serviceImage = getZerqiloServiceImage(service.name);
+    const serviceOptions = getZerqiloServiceOptions(service);
+    const hasListedOptions = [
+      "Sofa Cleaning",
+      "Mattress Cleaning",
+      "Carpet Cleaning"
+    ].includes(service.name);
+    const serviceDescription = service.description ||
+      "Contact us for details about this service.";
+    const includedContent = hasListedOptions
+      ? `
+        <p>Available booking options (select separately):</p>
+        <ul>
+          ${serviceOptions.map(option => `
+            <li><strong>${option.name}:</strong> ${option.description}</li>
+          `).join("")}
+        </ul>
+      `
+      : `<p>Please contact us to confirm the cleaning tasks included with this service.</p>`;
+
+    return `
+      <article class="service-card">
+        <img class="service-photo" loading="lazy" alt="${serviceImage.alt}" src="${serviceImage.url}">
+        <div class="service-card-body">
+          <h3>${service.name}</h3>
+          <p class="service-description">${serviceDescription}</p>
+          <div class="service-included">
+            <h4>What's Included</h4>
+            ${includedContent}
+          </div>
+          <div class="service-pricing">
+            ${service.price ? `<strong>₹${service.price}</strong>` : ""}
+            ${service.unit ? `<small>${service.unit}</small>` : ""}
+          </div>
+          <button type="button" onclick="startBooking('${service.id}')">Book Now</button>
+        </div>
+      </article>
+    `;
+  }).join("");
 }
 
-loadZerqiloServices();
- function toggleZerqiloServices() {
+async function zerqiloCheckLoginAndLoadServices() {
   const list = document.getElementById("zerqilo-services-list");
-
   if (!list) return;
 
-  if (list.innerHTML.trim() === "") {
-    loadZerqiloServices();
+  await loadZerqiloServices();
+}
+
+zerqiloCheckLoginAndLoadServices();
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" || event === "SIGNED_OUT" ||
+      event === "INITIAL_SESSION" || event === "TOKEN_REFRESHED") {
+    setTimeout(() => {
+      zerqiloCheckLoginAndLoadServices();
+    }, 0);
   }
+});
+ function toggleZerqiloServices() {
+  loadZerqiloServices();
 
   document.getElementById("services").scrollIntoView({
     behavior: "smooth"
   });
  }
 async function startBooking(serviceId) {
+  const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  if (authError || !user) {
+    zerqiloShowAuth("login");
+    document.getElementById("zerqiloAuthMessage").textContent =
+      "Please login before booking.";
+    return;
+  }
 
   const { data, error } = await supabaseClient
     .from("services")
@@ -592,48 +1146,7 @@ async function startBooking(serviceId) {
     return;
   }
 
-  let options = [];
-
-  if (data.name === "Sofa Cleaning") {
-
-    options = [
-      { name: "Regular Sofa", description: "Professional cleaning for regular sofa seats.", price: 130, unit: "per seat" },
-      { name: "Poppy", description: "Deep cleaning for Poppy sofa seats.", price: 75, unit: "per seat" },
-      { name: "Lounger", description: "Cleaning for 3-seater lounger.", price: 300, unit: "per 3-seater" },
-      { name: "Cumbed Sofa", description: "Professional cleaning for Cumbed sofa.", price: 150, unit: "per seat" },
-      { name: "Official Chair", description: "Professional cleaning for official chair.", price: 200, unit: "per chair" },
-      { name: "Dining Chair", description: "Professional cleaning for dining chair.", price: 75, unit: "per chair" },
-      { name: "Back Bed", description: "Cleaning for back bed.", price: 300, unit: "per head" },
-      { name: "Up to 5 Cushions", description: "Cleaning of up to 5 cushions.", price: 150, unit: "per set" }
-    ];
-
-  } else if (data.name === "Mattress Cleaning") {
-
-    options = [
-      { name: "Single Mattress", description: "Professional cleaning for single mattress.", price: 250, unit: "per mattress" },
-      { name: "Double Mattress", description: "Professional cleaning for double mattress.", price: 500, unit: "per mattress" },
-      { name: "King Size Mattress", description: "Professional cleaning for king size mattress.", price: 700, unit: "per mattress" }
-    ];
-
-  } else if (data.name === "Carpet Cleaning") {
-
-    options = [
-      { name: "Extra Small", description: "Up to 25 sq.ft.", price: 399, unit: "per carpet" },
-      { name: "Small", description: "26–50 sq.ft.", price: 559, unit: "per carpet" },
-      { name: "Medium", description: "51–100 sq.ft.", price: 799, unit: "per carpet" },
-      { name: "Large", description: "101–150 sq.ft.", price: 949, unit: "per carpet" },
-      { name: "Extra Large", description: "151–200 sq.ft.", price: 1199, unit: "per carpet" }
-    ];
-
-  } else {
-
-    options = [{
-      name: data.name,
-      description: data.description || "Professional cleaning service.",
-      price: Number(data.price) || 0,
-      unit: data.unit || "per service"
-    }];
-  }
+  const options = getZerqiloServiceOptions(data);
 
   const quantities = options.map(() => 0);
 
@@ -890,6 +1403,7 @@ selected.forEach(item => {
         zerqiloCart.push({
           ...data,
           quantity: item.quantity,
+          unitPrice: item.price,
           price: item.total,
           details:
             item.name + " - " +
@@ -1072,6 +1586,28 @@ function showBookingCart() {
           </span>
 
         </div>
+
+        <button
+          type="button"
+          onclick="
+            document.getElementById('zerqilo-booking-cart').remove();
+            toggleZerqiloServices();
+          "
+          style="
+            width:100%;
+            margin-top:10px;
+            padding:12px;
+            border:1px solid #ddd;
+            border-radius:10px;
+            background:white;
+            color:#111;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+          "
+        >
+          + Add More Services
+        </button>
 
         <button
           type="button"
@@ -1352,9 +1888,12 @@ function proceedToBooking() {
       box.remove();
     });
 
-  document
-    .getElementById("zerqilo-save-address")
-    .addEventListener("click", async () => {
+  const saveAddressButton =
+    document.getElementById("zerqilo-save-address");
+  let submissionInProgress = false;
+
+  saveAddressButton.addEventListener("click", async () => {
+      if (submissionInProgress) return;
 
       const date =
         document.getElementById("zerqilo-booking-date").value;
@@ -1389,6 +1928,10 @@ function proceedToBooking() {
         alert("Please select a payment method.");
         return;
       }
+      submissionInProgress = true;
+      saveAddressButton.disabled = true;
+
+      try {
 const totalAmount = zerqiloCart.reduce(
         (sum, item) => sum + Number(item.price || 0),
         0
@@ -1454,9 +1997,11 @@ const totalAmount = zerqiloCart.reduce(
         item_name: item.name,
         variant: item.variant || "",
         quantity: Number(item.quantity || 1),
-        unit_price: Number(item.unitPrice || item.price || 0),
+        unit_price: Number(item.unitPrice || 0),
         line_total: Number(item.price || 0),
-        details: item.details || ""
+        details: item.description
+          ? `${item.details || ""}\nService description: ${item.description}`
+          : item.details || ""
       }));
 
       const { error: itemsError } =
@@ -1492,6 +2037,10 @@ alert(
 
 box.remove();
 zerqiloCart = [];
+      } finally {
+        submissionInProgress = false;
+        saveAddressButton.disabled = false;
+      }
     });
 
 }
@@ -1780,30 +2329,43 @@ async function zerqiloViewBookingDetails(bookingId) {
   }
 
   const servicesHTML = (items || []).map(item => {
+    const itemDetails = item.details || "";
+    const serviceDescriptionMarker = "\nService description: ";
+    const serviceDescriptionIndex =
+      itemDetails.indexOf(serviceDescriptionMarker);
+    const optionDetails = serviceDescriptionIndex >= 0
+      ? itemDetails.slice(0, serviceDescriptionIndex)
+      : itemDetails;
+    const serviceDescription = serviceDescriptionIndex >= 0
+      ? itemDetails.slice(
+          serviceDescriptionIndex + serviceDescriptionMarker.length
+        )
+      : optionDetails.split(" - ")[1] || "";
 
     const optionName =
-      item.details?.split(" - ")[0] ||
+      optionDetails.split(" - ")[0] ||
       item.variant ||
       item.item_name ||
       "Service";
+    const quantity = Number(item.quantity) || 0;
+    const unitPrice = Number(item.unit_price) || 0;
+    const lineTotal = Number(item.line_total) || 0;
 
     return `
       <div style="
-        display:flex;
-        justify-content:space-between;
         padding:10px 0;
         border-bottom:1px solid #e5e7eb;
       ">
-        <div>
-          <strong>${item.item_name || "Service"}</strong>
-          <div style="margin-top:4px;color:#666;">
-            ${optionName}
-          </div>
+        <strong>${item.item_name || "Service"}</strong>
+        <div style="margin-top:4px;color:#666;">
+          ${serviceDescription}
         </div>
-
-        <strong>
-          ×${item.quantity || 0}
-        </strong>
+        <div style="margin-top:4px;color:#666;">
+            ${optionName}
+        </div>
+        <div style="margin-top:8px;">
+          ${quantity} × ₹${unitPrice} = ₹${lineTotal}
+        </div>
       </div>
     `;
 
@@ -1903,7 +2465,7 @@ async function zerqiloViewBookingDetails(bookingId) {
         border-top:1px solid #e5e5e5;
         font-size:20px;
       ">
-        <strong>Total:</strong>
+        <strong>Total booking amount:</strong>
         ₹${booking.total_amount || 0}
       </div>
 
@@ -1916,9 +2478,8 @@ async function zerqiloViewBookingDetails(bookingId) {
         <strong>Status:</strong>
         ${booking.status || "-"}
       </div>
-html
- <button
-  type="button"
+      <button
+        type="button"
   onclick="zerqiloCancelBooking('${booking.id}')"
   style="
     width:100%;
@@ -1954,6 +2515,7 @@ html
       >
         Pay Now
       </button>
+      <button
         type="button"
         id="zerqilo-close-booking-details-bottom"
         style="
@@ -1972,7 +2534,6 @@ html
         Close
       </button>
  
-```
 
     </div>
   `;
@@ -2089,6 +2650,480 @@ html
 </section>
 <!-- END ZERQILO MY BOOKINGS -->
 
+
+<style>
+/* ZERQILO HERO FIX */
+.hero {
+  position: relative;
+  min-height: 580px;
+  height: auto;
+  background:
+    linear-gradient(rgba(4, 20, 30, 0.38), rgba(4, 20, 30, 0.38)),
+    url("zerqilo_hero_living_room.jpg") center center / cover no-repeat !important;
+}
+
+.hero-inner {
+  min-height: 580px;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
+  padding: 40px 24px 40px 20px;
+  overflow-wrap: break-word;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 4.5vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -1px;
+  overflow-wrap: normal;
+}
+
+.hero p {
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.5;
+}
+
+.mini-services {
+  display: none !important;
+}
+
+.hero-visual {
+  min-width: 0;
+  min-height: 580px;
+  height: 100%;
+  background: none !important;
+}
+
+.hero-visual:before,
+.hero-visual:after {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    padding: 35px 20px;
+  }
+
+  .hero-visual {
+    min-height: 280px;
+  }
+}
+
+/* ZERQILO FINAL SCREEN FIT FIX */
+
+.hero {
+  min-height: 0 !important;
+  height: 540px !important;
+  max-height: 540px !important;
+  overflow: hidden !important;
+  background-position: center center !important;
+  background-size: cover !important;
+}
+
+.hero-inner {
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: 540px !important;
+  grid-template-columns: 52% 48% !important;
+  align-items: center !important;
+  overflow: hidden !important;
+}
+
+.hero-copy {
+  position: relative !important;
+  min-width: 0 !important;
+  padding: 25px 20px !important;
+  overflow: hidden !important;
+}
+
+.hero-copy h1 {
+  font-size: clamp(34px, 3.5vw, 48px) !important;
+  line-height: 1.08 !important;
+  margin: 0 0 18px !important;
+}
+
+.hero-copy p {
+  font-size: 17px !important;
+  line-height: 1.45 !important;
+}
+
+.hero-visual {
+  min-height: 0 !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+
+.mini-services {
+  display: none !important;
+}
+
+@media (min-width: 769px) {
+  .hero {
+    height: 540px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .hero-inner {
+    height: auto !important;
+    max-height: none !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero-copy {
+    padding: 35px 20px !important;
+  }
+
+  .hero-visual {
+    height: 300px !important;
+  }
+}
+/* ZERQILO OVERLAP AND WIDTH CORRECTION */
+html,
+body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0;
+}
+
+.hero {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.hero-inner {
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+.hero-copy {
+  overflow: hidden !important;
+}
+
+.hero-copy h1 {
+  position: relative !important;
+  z-index: 5 !important;
+  font-size: clamp(32px, 3.2vw, 46px) !important;
+  line-height: 1.1 !important;
+  overflow-wrap: break-word !important;
+}
+
+.hero-copy p,
+.hero-cta {
+  position: relative !important;
+  z-index: 5 !important;
+}
+
+@media (min-width: 769px) {
+  .hero-inner {
+    grid-template-columns: 50% 50% !important;
+  }
+}
+/* ZERQILO HERO FINAL CLEANUP */
+
+.hero-copy {
+  overflow: hidden !important;
+  padding-left: 24px !important;
+}
+
+.hero-copy h1 {
+  font-size: clamp(34px, 3.2vw, 46px) !important;
+  line-height: 1.08 !important;
+  margin-bottom: 16px !important;
+}
+
+/* Hide unwanted 24/7 feature */
+.hero-copy .mini-services,
+.hero-copy .trust-item,
+.hero-copy .hero-stat {
+  display: none !important;
+}
+
+/* Make intelligence panel smaller */
+.hero-visual {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.hero-visual > * {
+  max-width: 90% !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 769px) {
+  .hero-inner {
+    grid-template-columns: 52% 48% !important;
+  }
+
+  .hero-copy {
+    padding-left: 30px !important;
+  }
+}
+/* ZERQILO LAPTOP WIDTH FIX */
+
+html,
+body {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+header,
+nav,
+.navbar,
+.nav-inner,
+.nav-container {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+header *,
+nav *,
+.navbar *,
+.nav-inner *,
+.nav-container * {
+  box-sizing: border-box;
+}
+
+.hero {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.hero-inner {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.hero-copy {
+  min-width: 0 !important;
+}
+
+.hero-visual {
+  min-width: 0 !important;
+}
+
+/* ZERQILO service card layout */
+.services-grid {
+  display: block;
+  overflow: visible;
+}
+
+#zerqilo-services-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-auto-rows: 1fr;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  flex: initial;
+  height: 100%;
+  min-width: 0;
+  width: auto;
+  padding: 0;
+  scroll-snap-align: unset;
+  overflow: hidden;
+  border: 1px solid rgba(8, 43, 70, .12);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .97), rgba(244, 250, 255, .95));
+  box-shadow: 0 18px 45px rgba(4, 32, 56, .13), inset 0 1px 0 rgba(255, 255, 255, .8);
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 160, 214, .42);
+  box-shadow: 0 24px 52px rgba(4, 59, 92, .18), 0 0 0 1px rgba(0, 190, 230, .08);
+}
+
+.service-card .service-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  flex: 0 0 auto;
+  object-fit: cover;
+  background: linear-gradient(135deg, #092a43, #126292);
+}
+
+.service-card .service-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px 24px 24px;
+}
+
+.service-card .service-card-body h3 {
+  margin: 0 0 10px;
+  color: #082b46;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.35px;
+  line-height: 1.28;
+}
+
+.service-card .service-description {
+  min-height: 0;
+  margin: 0 0 20px;
+  color: #51677a;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.service-card .service-included {
+  flex: 1;
+  padding-top: 16px;
+  border-top: 1px solid rgba(8, 59, 91, .12);
+  color: #51677a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.service-card .service-included h4 {
+  margin: 0 0 9px;
+  color: #0a3553;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.service-card .service-included p {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.service-card .service-included ul {
+  margin: 0;
+  padding-left: 19px;
+}
+
+.service-card .service-included li {
+  margin-bottom: 6px;
+}
+
+.service-card .service-pricing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.service-card .service-pricing strong {
+  margin: 0;
+  color: #092f4c;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.service-card .service-pricing small {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.service-card .service-card-body button {
+  width: 100%;
+  margin: 16px 0 0;
+  padding: 13px 16px;
+  border: 1px solid rgba(0, 116, 171, .16);
+  border-radius: 12px;
+  background: linear-gradient(110deg, #07517c, #087eb2);
+  box-shadow: 0 9px 22px rgba(7, 91, 135, .19);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .15px;
+}
+
+.service-card .service-card-body button:hover {
+  background: linear-gradient(110deg, #063e63, #066b9c);
+  box-shadow: 0 12px 26px rgba(7, 91, 135, .25);
+}
+
+.service-card .service-card-body button:focus-visible {
+  outline: 3px solid rgba(0, 190, 230, .62);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  #zerqilo-services-list {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 18px;
+  }
+
+  .service-card .service-card-body {
+    padding: 20px;
+  }
+
+  .service-card .service-photo {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+  }
+}
+
+@media (min-width: 769px) {
+  html,
+  body {
+    overflow-x: hidden !important;
+  }
+}
+</style>
+
+<script>
+(() => {
+  const menuButton = document.getElementById("zerqilo-mobile-menu-button");
+  const mobileNav = document.getElementById("zerqilo-mobile-nav");
+
+  if (!menuButton || !mobileNav) return;
+
+  const closeMenu = () => {
+    mobileNav.classList.remove("is-open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+  };
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = mobileNav.classList.toggle("is-open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+  });
+
+  mobileNav.addEventListener("click", event => {
+    if (event.target.closest("a")) closeMenu();
+  });
+})();
+</script>
 
 </body>
 </html>
