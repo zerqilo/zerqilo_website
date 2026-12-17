@@ -15,452 +15,274 @@ const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 </script>
 
 <style>
-:root{
-  --navy:#073b63;
-  --blue:#0b67a6;
-  --blue2:#0878c9;
-  --green:#16a34a;
-  --green2:#0b8f3e;
-  --ink:#102a43;
-  --muted:#526779;
-  --line:#e4ebf2;
-  --soft:#f5f9fd;
-  --white:#fff;
+:root {
+  color-scheme: light;
+  --navy: #102b43;
+  --navy-deep: #0a2034;
+  --ink: #1d3448;
+  --muted: #647483;
+  --ivory: #faf8f2;
+  --paper: #fffefa;
+  --line: #e7e4dc;
+  --soft: #f3f5f3;
+  --cyan: #54bfd0;
+  --cyan-dark: #217f91;
+  --green: #2f7864;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
-a{text-decoration:none;color:inherit}
-.container{width:min(1380px,92%);margin:auto}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 104px; }
+body {
+  width: 100%; max-width: 100%; margin: 0; overflow-x: clip;
+  background: var(--paper); color: var(--ink);
+  font-family: Inter, "Aptos", "Segoe UI", Arial, sans-serif;
+  font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { color: inherit; }
+.container { width: min(1280px, 91%); margin-inline: auto; }
 
-/* HEADER */
-.site-header{
-  position:sticky;top:0;z-index:1000;
-  background:#fff;border-bottom:1px solid var(--line);
+/* A quiet, translucent masthead with a clear mobile menu. */
+.site-header {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255, 254, 250, .94);
+  border-bottom: 1px solid rgba(16, 43, 67, .09);
+  box-shadow: 0 6px 24px rgba(16, 43, 67, .045);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
-.header-inner{
-  min-height:104px;display:flex;align-items:center;gap:16px;
+.header-inner { min-height: 88px; display: flex; align-items: center; gap: 30px; }
+.header-brand-row { display: contents; }
+.brand { flex: 0 0 auto; display: block; min-width: 190px; }
+.brand-main { color: var(--navy); font-size: 35px; font-weight: 850; line-height: 1; letter-spacing: .075em; }
+.brand-main span { color: var(--cyan-dark); }
+.brand-sub { margin-top: 5px; color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .095em; text-transform: uppercase; }
+.mobile-menu-toggle { display: none; }
+.header-nav { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; justify-content: flex-end; gap: 26px; }
+.nav { display: flex; align-items: center; gap: clamp(12px, 1.7vw, 25px); white-space: nowrap; }
+.nav a { color: #435668; font-size: 13px; font-weight: 650; transition: color .2s ease; }
+.nav a:hover, .nav a:focus-visible { color: var(--cyan-dark); }
+.mobile-actions { display: flex; align-items: center; gap: 8px; }
+.pill {
+  min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 9px 14px; border: 1px solid transparent; border-radius: 999px;
+  color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
 }
-.mobile-menu-toggle{display:none}
-.brand{flex:0 0 260px;min-width:0}
-.brand-main{
-  font-size:48px;font-weight:900;letter-spacing:2px;
-  line-height:.95;color:var(--navy);
-}
-.brand-main span{color:#149447}
-.brand-sub{font-size:18px;margin-top:7px;color:#17324a}
-.header-brand-row{display:contents}
-.header-nav{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  flex:1 1 0;min-width:0;
-  white-space:nowrap;
-}
-.nav,.mobile-actions{display:contents}
-.header-nav a{flex:0 0 auto;font-size:16px;font-weight:600}
-.nav a:not(.pill):hover{color:var(--blue)}
- button:hover{background:#eaf4ff;color:var(--blue);} 
-.pill{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:15px 22px;border-radius:10px;color:#fff!important;
-  font-weight:800!important;
-}
-.header-nav .pill{padding-right:12px;padding-left:12px}
-.login,.create{background:#1264a3}
-.call{background:#19a64a}
-.whatsapp{background:#0b9140}
+.pill:hover, .pill:focus-visible { transform: translateY(-1px); box-shadow: 0 7px 18px rgba(16, 43, 67, .13); }
+.login, .create { background: var(--navy); }
+.call { background: #eaf3f1; border-color: #d7e8e4; color: #285d52; }
+.whatsapp { background: var(--cyan-dark); }
 
-/* TRUST STRIP */
-.trust{background:#f5f9fd;border-bottom:1px solid var(--line)}
-.trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.trust-item{
-  min-height:142px;padding:25px 28px;display:flex;align-items:center;
-  gap:18px;border-right:1px solid var(--line)
-}
-.trust-item:last-child{border-right:0}
-.trust-icon{
-  flex:0 0 72px;width:72px;height:72px;border-radius:50%;
-  background:#e4f0ff;color:#1264a3;display:grid;place-items:center;
-}
-.trust-icon svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:2}
-.trust-title{font-size:20px;font-weight:800;margin-bottom:5px}
-.trust-text{font-size:15px;color:var(--muted)}
+/* The original four service assurances remain together in a calm trust strip. */
+.trust { background: var(--ivory); border-block: 1px solid var(--line); }
+.trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.trust-item { min-width: 0; min-height: 116px; display: flex; align-items: center; gap: 14px; padding: 20px 19px; border-right: 1px solid var(--line); }
+.trust-item:last-child { border-right: 0; }
+.trust-icon { flex: 0 0 48px; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #d5e6e5; border-radius: 50%; background: #edf5f2; color: var(--cyan-dark); }
+.trust-icon svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.trust-title { margin-bottom: 2px; color: var(--navy); font-size: 13px; font-weight: 750; line-height: 1.35; }
+.trust-text { color: var(--muted); font-size: 11px; line-height: 1.5; }
 
-/* HERO */
-.hero{
-  position:relative;overflow:hidden;color:#fff;
-  min-height:628px;
-  background:linear-gradient(110deg,#07558f 0%,#0879c8 58%,#0c6eae 100%);
-}
-.hero-inner{
-  min-height:628px;display:grid;grid-template-columns:46% 54%;
-  position:relative;
-}
-.hero-copy{
-  position:relative;z-index:3;padding:72px 0 45px;
-}
-.hero h1{
-  color:#fff;font-size:76px;line-height:.98;
-  font-weight:900;letter-spacing:-2px;margin-bottom:24px;
-}
-.hero p{
-  max-width:610px;font-size:23px;line-height:1.45;
-  margin-bottom:30px;color:#fff;
-}
-.hero-cta{
-  display:inline-flex;align-items:center;gap:12px;
-  background:#16b94b;color:#fff;font-size:20px;font-weight:800;
-  padding:17px 28px;border-radius:10px;
-  box-shadow:0 10px 25px rgba(0,0,0,.15);
-}
-.hero-cta:hover{background:#12a642}
-.hero-cta svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2}
-
-.mini-services{
-  display:flex;gap:28px;margin-top:48px;
-}
-.mini{
-  width:100px;text-align:center;color:#fff;
-}
-.mini-icon{
-  width:62px;height:62px;border-radius:50%;
-  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.12);
-  display:grid;place-items:center;margin:0 auto 10px;
-}
-.mini-icon svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:2}
-.mini span{display:block;font-size:15px;font-weight:700;line-height:1.25}
-
-.hero-visual{
-  position:relative;min-height:628px;
-  background-image:url("zerqilo_hero_living_room.jpg");
-  background-size:cover;background-position:right center;
-}
-.hero-visual:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(7,85,143,.65),transparent 28%);
-  pointer-events:none;
+/* Bright, original room photography is used without overlays or image effects. */
+.hero { background: var(--ivory); color: var(--navy); }
+.hero-inner { min-height: 570px; display: grid; grid-template-columns: .88fr 1.12fr; align-items: stretch; gap: clamp(28px, 5vw, 72px); }
+.hero-copy { align-self: center; min-width: 0; padding: 58px 0; animation: gentleRise .65s ease both; }
+.hero h1 { max-width: 560px; margin: 0 0 22px; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: clamp(48px, 5.2vw, 72px); font-weight: 500; letter-spacing: -.055em; line-height: .99; }
+.hero p { max-width: 440px; margin: 0 0 28px; color: #5a6c78; font-size: 17px; line-height: 1.7; }
+.hero-cta { min-height: 52px; display: inline-flex; align-items: center; gap: 11px; padding: 13px 20px; border-radius: 5px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 750; letter-spacing: .01em; transition: transform .2s ease, background-color .2s ease; }
+.hero-cta:hover, .hero-cta:focus-visible { transform: translateY(-2px); background: var(--cyan-dark); }
+.hero-cta svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.mini-services { display: none; }
+.hero-visual {
+  min-width: 0; min-height: 570px; margin: 24px 0 24px;
+  border-radius: 5px; background-image: url("zerqilo_hero_living_room.jpg");
+  background-position: center 54%; background-repeat: no-repeat; background-size: cover;
 }
 
-/* SERVICES */
-.section{padding:72px 0}
-.section-head{text-align:center;margin-bottom:38px}
-.section-head h2{font-size:40px;color:var(--navy);margin-bottom:8px}
-.section-head p{font-size:18px;color:var(--muted)}
-.services-grid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
-#zerqilo-services-list{display:flex;gap:18px;width:max-content}
-.service-card{flex:0 0 240px;scroll-snap-align:start;
-  border:1px solid var(--line);border-radius:18px;padding:26px;
-  background:#fff;box-shadow:0 8px 25px rgba(7,59,99,.05);
-  transition:.2s;
+/* Reusable section rhythm and understated service cards. */
+.section { padding: clamp(64px, 7.5vw, 104px) 0; background: var(--paper); }
+.section-head { max-width: 680px; margin: 0 auto 42px; text-align: center; }
+.section-head h2 { margin: 0 0 11px; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 4vw, 48px); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; }
+.section-head p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.services-grid { display: block; width: 100%; overflow: visible; }
+#zerqilo-services-list { display: grid; width: 100%; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); align-items: stretch; gap: 22px; }
+.service-card { min-width: 0; width: auto; height: 100%; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: 0 9px 26px rgba(16, 43, 67, .045); transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; animation: gentleRise .55s ease both; }
+.service-card:hover { transform: translateY(-4px); border-color: #c8dfe0; box-shadow: 0 16px 34px rgba(16, 43, 67, .09); }
+.service-photo { width: 100%; aspect-ratio: 16 / 10; display: block; flex: 0 0 auto; object-fit: cover; background: #edf1ed; }
+.service-card-body { min-width: 0; flex: 1; display: flex; flex-direction: column; padding: 21px 22px 22px; }
+.service-card-body h3 { margin: 0 0 8px; color: var(--navy); font-size: 19px; font-weight: 720; line-height: 1.35; overflow-wrap: anywhere; }
+.service-description { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.service-included { flex: 1; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.service-included h4 { margin: 0 0 8px; color: var(--navy); font-size: 12px; font-weight: 750; }
+.service-included p { margin: 0 0 7px; }
+.service-included ul { margin: 0; padding-left: 18px; }
+.service-included li { margin-bottom: 5px; }
+.service-pricing { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; margin-top: 18px; }
+.service-pricing strong { color: var(--navy); font-size: 20px; font-weight: 750; }
+.service-pricing small { color: var(--muted); font-size: 12px; }
+.service-card-body button { width: 100%; min-height: 45px; margin-top: 15px; padding: 11px 15px; border: 0; border-radius: 4px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; transition: background-color .2s ease, transform .2s ease; }
+.service-card-body button:hover { transform: translateY(-1px); background: var(--cyan-dark); color: #fff; }
+.service-card-body button:focus-visible, a:focus-visible, .mobile-menu-toggle:focus-visible { outline: 3px solid rgba(84, 191, 208, .6); outline-offset: 3px; }
+
+/* DNA / ID / MEMORY are explicitly presented as visual concepts only. */
+.intelligence { background: var(--ivory); border-block: 1px solid var(--line); }
+.intelligence .section-head { margin-bottom: 34px; }
+.concept-note { width: fit-content; max-width: 100%; margin: -12px auto 30px; padding: 7px 12px; border: 1px solid #dbe8e3; border-radius: 999px; background: #fffefa; color: #526a67; font-size: 11px; font-weight: 650; text-align: center; }
+.concept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.concept-card { min-width: 0; padding: 25px 24px 26px; border: 1px solid #e3e5dc; border-radius: 7px; background: rgba(255, 254, 250, .86); }
+.concept-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.concept-mark { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid #d7e7e4; border-radius: 50%; color: var(--cyan-dark); background: #edf5f2; font-family: Georgia, serif; font-size: 16px; font-weight: 700; letter-spacing: .04em; }
+.concept-label { color: #71807f; font-size: 9px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.concept-card h3 { margin: 0 0 8px; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-weight: 500; }
+.concept-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.concept-footnote { margin: 24px 0 0; color: #77827f; font-size: 11px; line-height: 1.6; text-align: center; }
+
+/* Why ZERQILO and clear contact close. */
+.why { background: #f5f6f2; }
+.why-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.why-card { min-width: 0; padding: 23px 20px; border: 1px solid #e4e6df; border-radius: 6px; background: var(--paper); }
+.why-card strong { display: block; margin-bottom: 8px; color: var(--navy); font-size: 14px; line-height: 1.45; }
+.why-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.contact { background: var(--navy-deep); color: #fff; }
+.contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.contact h2 { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 3.8vw, 42px); font-weight: 500; letter-spacing: -.025em; line-height: 1.15; }
+.contact p { margin: 0; color: #d0dbe0; font-size: 14px; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-actions .call { border-color: rgba(255,255,255,.25); background: transparent; color: white; }
+.contact-actions .whatsapp { background: var(--cyan-dark); }
+footer { padding: 26px 0; background: #071a2a; color: #eef2f1; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; font-size: 13px; }
+.small { margin-top: 4px; color: #aab8bf; font-size: 11px; }
+
+/* Keep the existing booking views visually aligned without changing their scripts. */
+#zerqilo-my-bookings {
+  padding: clamp(24px, 4vw, 42px) !important;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgba(16, 43, 67, .07);
 }
-.service-card:hover{transform:translateY(-4px);box-shadow:0 15px 35px rgba(7,59,99,.10)}
-.service-icon{font-size:38px;margin-bottom:14px}
-.service-card h3{font-size:19px;color:var(--navy);margin-bottom:7px}
-.service-card p{font-size:14px;color:var(--muted)}
-
-/* WHY */
-.why{background:var(--soft)}
-.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.why-card{background:#fff;padding:25px;border-radius:18px;border:1px solid var(--line)}
-.why-card strong{display:block;color:var(--navy);font-size:18px;margin-bottom:7px}
-.why-card p{font-size:14px;color:var(--muted)}
-
-/* CONTACT */
-.contact{background:var(--navy);color:#fff}
-.contact-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}
-.contact h2{font-size:36px;margin-bottom:8px}
-.contact p{color:#d9e7f1}
-.contact-actions{display:flex;gap:12px;flex-wrap:wrap}
-
-/* FOOTER */
-footer{background:#052e4d;color:#d9e7f1;padding:30px 0}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.small{font-size:13px;color:#a9c0d1;margin-top:6px}
-
-/* AUTH */
-#zerqiloAuthModal{
-  display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);
-  z-index:9999;align-items:center;justify-content:center;padding:20px;
+#zerqilo-my-bookings h2 { color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: clamp(28px, 3.4vw, 38px); font-weight: 500; }
+#zerqilo-my-bookings p { color: var(--muted) !important; }
+#zerqilo-my-bookings .zerqilo-booking-tab {
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
-.auth-box{
-  background:#fff;width:min(430px,100%);padding:30px;border-radius:22px;
-  box-shadow:0 25px 80px rgba(0,0,0,.28);
+#zerqilo-my-bookings .zerqilo-booking-tab:hover { border-color: #b7d5d7; }
+#zerqilo-my-bookings .zerqilo-booking-tab.active { border-color: var(--navy); background: var(--navy); color: #fff; }
+#zerqilo-my-bookings #zerqilo-close-bookings { min-height: 40px; border: 1px solid var(--line) !important; border-radius: 999px !important; background: #fff !important; color: var(--cyan-dark) !important; }
+#zerqilo-bookings-list > div[data-booking-status] {
+  border-color: var(--line) !important;
+  border-radius: 8px !important;
+  background: var(--paper) !important;
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(16, 43, 67, .05);
 }
-.auth-box h2{color:var(--navy);margin-bottom:8px}
-.auth-box input{
-  width:100%;padding:13px;margin:8px 0;border:1px solid #d9e3e9;
-  border-radius:9px;font:inherit
+#zerqilo-bookings-list > div[data-booking-status] button { border-radius: 5px !important; background: var(--navy) !important; }
+
+#zerqilo-service-options,
+#zerqilo-booking-cart,
+#zerqilo-booking-details,
+#zerqilo-booking-details-view { background: rgba(10, 32, 52, .56) !important; }
+#zerqilo-service-options > div,
+#zerqilo-booking-cart > div,
+#zerqilo-booking-details > div,
+#zerqilo-booking-details-view > div {
+  border: 1px solid var(--line);
+  border-radius: 10px !important;
+  background: var(--paper) !important;
+  color: var(--ink);
+  box-shadow: 0 22px 60px rgba(7, 26, 42, .2) !important;
 }
-.auth-primary{
-  width:100%;padding:13px;margin-top:10px;border:0;border-radius:9px;
-  background:var(--navy);color:#fff;font-weight:800;cursor:pointer
+#zerqilo-service-options h2,
+#zerqilo-booking-details h2,
+#zerqilo-booking-details-view h2 { color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+#zerqilo-service-options #zerqilo-add-selected,
+#zerqilo-booking-details #zerqilo-save-address { border-radius: 5px !important; background: var(--navy) !important; }
+#zerqilo-service-options #zerqilo-cancel-options,
+#zerqilo-booking-details #zerqilo-close-booking { border-radius: 5px !important; background: #fff !important; color: var(--ink) !important; }
+
+/* Existing authentication modal keeps its original controls and behavior. */
+#zerqiloAuthModal { display: none; position: fixed; inset: 0; z-index: 9999; align-items: center; justify-content: center; padding: 20px; background: rgba(7, 26, 42, .62); }
+.auth-box { width: min(430px, 100%); padding: 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: 0 22px 70px rgba(7, 26, 42, .25); }
+.auth-box h2 { margin: 0 0 8px; color: var(--navy); }
+.auth-box input { width: 100%; margin: 8px 0; padding: 12px; border: 1px solid #d6ddd9; border-radius: 5px; }
+.auth-primary, .auth-close { width: 100%; margin-top: 10px; padding: 12px; border: 0; border-radius: 5px; background: var(--navy); color: #fff; font-weight: 700; cursor: pointer; }
+.auth-close { border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.auth-link { width: 100%; margin-top: 8px; padding: 8px 0; border: 0; background: transparent; color: var(--cyan-dark); font-weight: 700; cursor: pointer; text-align: center; text-decoration: underline; }
+.auth-link:disabled { opacity: .6; cursor: wait; text-decoration: none; }
+
+@keyframes gentleRise { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
+@media (max-width: 1100px) {
+  .header-inner { gap: 18px; }
+  .header-nav { gap: 15px; }
+  .nav { gap: 12px; }
+  .mobile-actions { gap: 5px; }
+  .pill { padding-inline: 10px; font-size: 11px; }
+  .trust-item { gap: 10px; padding-inline: 12px; }
+  .trust-icon { flex-basis: 42px; width: 42px; height: 42px; }
+  .trust-title { font-size: 12px; }
+  .trust-text { font-size: 10px; }
+  .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.auth-close{
-  width:100%;padding:11px;margin-top:8px;border:1px solid #ddd;
-  border-radius:9px;background:#fff;cursor:pointer
+@media (max-width: 820px) {
+  html { scroll-padding-top: 86px; }
+  .header-inner { min-height: 0; flex-direction: column; align-items: stretch; gap: 0; padding-block: 12px; }
+  .header-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { min-width: 0; }
+  .brand-main { font-size: 31px; }
+  .mobile-menu-toggle { width: 42px; height: 42px; display: inline-flex; flex: 0 0 42px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); cursor: pointer; }
+  .mobile-menu-toggle span { width: 18px; height: 2px; border-radius: 2px; background: var(--navy); }
+  .header-nav { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding-top: 10px; }
+  .nav { display: none; flex-direction: column; align-items: stretch; gap: 2px; white-space: normal; }
+  .nav.is-open { display: flex; }
+  .nav a { min-height: 40px; display: flex; align-items: center; padding: 7px 9px; border-radius: 4px; font-size: 14px; }
+  .mobile-actions { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 7px; }
+  .mobile-actions .pill { min-height: 38px; padding: 8px 12px; font-size: 11px; }
+  .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-item { min-height: 90px; border-bottom: 1px solid var(--line); }
+  .trust-item:nth-child(2) { border-right: 0; }
+  .trust-item:nth-last-child(-n+2) { border-bottom: 0; }
+  .hero-inner { min-height: 0; grid-template-columns: 1fr; gap: 0; }
+  .hero-copy { padding: 54px 0 38px; }
+  .hero h1 { max-width: 580px; font-size: clamp(46px, 10vw, 66px); }
+  .hero p { max-width: 540px; font-size: 16px; }
+  .hero-visual { min-height: 390px; margin: 0 0 24px; background-position: center 55%; }
+  .concept-grid { grid-template-columns: 1fr; gap: 12px; }
+  .concept-card { padding: 20px; }
+  .concept-topline { margin-bottom: 16px; }
+  .contact-inner { align-items: flex-start; flex-direction: column; }
 }
-.auth-link{
-  width:100%;padding:8px 0;margin-top:8px;border:0;
-  background:transparent;color:var(--blue);font:inherit;
-  font-weight:700;cursor:pointer;text-align:center;text-decoration:underline
+@media (max-width: 560px) {
+  .container { width: 90%; }
+  .trust-grid { grid-template-columns: 1fr; }
+  .trust-item, .trust-item:nth-child(2), .trust-item:nth-last-child(-n+2) { min-height: 76px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .trust-item:last-child { border-bottom: 0; }
+  .trust-icon { flex-basis: 40px; width: 40px; height: 40px; }
+  .trust-title { font-size: 12px; }
+  .trust-text { font-size: 10px; }
+  .hero-copy { padding: 42px 0 30px; }
+  .hero h1 { font-size: clamp(43px, 12vw, 58px); }
+  .hero p { font-size: 15px; }
+  .hero-visual { min-height: 300px; margin-bottom: 18px; background-position: center center; }
+  .section { padding: 62px 0; }
+  .section-head { margin-bottom: 30px; }
+  #zerqilo-services-list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .service-card-body { padding: 19px; }
+  .why-grid { grid-template-columns: 1fr; gap: 11px; }
+  .contact-actions { width: 100%; }
+  .footer-inner { flex-direction: column; }
 }
-.auth-link:disabled{opacity:.6;cursor:wait;text-decoration:none}
-
-@media(max-width:600px){
-
-  html{
-    width:100%;
-    min-width:0;
-    margin:0;
-    padding:0;
-  }
-
-  body{
-    width:100%;
-    min-width:0;
-    max-width:none;
-    margin:0;
-    padding:0;
-  }
-
-  .site-header,
-  .trust,
-  .hero,
-  .section,
-  .contact,
-  footer{
-    width:100%;
-    max-width:100%;
-  }
-
-  .container{
-    width:92%;
-    max-width:1380px;
-    margin-left:auto;
-    margin-right:auto;
-  }
-}
-@media screen and (max-width: 768px) {
-    .header-inner {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 15px 0;
-        gap: 10px;
-    }
-
-    .header-brand-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-    }
-    
-    .brand {
-        flex: 0 1 auto;
-        min-width: auto;
-    }
-    
-    .brand-main {
-        font-size: 36px;
-    }
-    
-    .mobile-menu-toggle {
-        display: inline-flex;
-        flex: 0 0 44px;
-        width: 44px;
-        height: 44px;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        gap: 5px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: #fff;
-        cursor: pointer;
-    }
-
-    .mobile-menu-toggle span {
-        width: 21px;
-        height: 2px;
-        border-radius: 2px;
-        background: var(--navy);
-    }
-
-    .header-nav {
-        display: flex;
-        flex: 0 0 auto;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        width: 100%;
-    }
-
-    .nav {
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        white-space: normal;
-    }
-
-    .nav.is-open {
-        display: flex;
-    }
-
-    .nav a {
-        min-height: 40px;
-        display: flex;
-        align-items: center;
-        padding: 8px 10px;
-        border-radius: 8px;
-        font-size: 15px;
-        white-space: normal;
-    }
-
-    .mobile-actions {
-        display: flex;
-        align-items: stretch;
-        justify-content: space-between;
-        gap: 2px;
-        width: 100%;
-        min-width: 0;
-    }
-
-    .mobile-actions .pill {
-        flex: 0 0 auto;
-        min-width: 0;
-        min-height: 44px;
-        padding: 8px 4px;
-        border-radius: 8px;
-        font-size: clamp(10px, 2.8vw, 12px);
-        line-height: 1.1;
-        white-space: nowrap;
-    }
-
-    .hero-inner {
-        grid-template-columns: 1fr;
-        min-height: auto;
-    }
-    
-    .hero h1 {
-        font-size: 36px;
-    }
-    
-    .hero p {
-        font-size: 16px;
-    }
-    
-    .hero-visual {
-        min-height: 250px;
-    }
-
-    .services-grid {
-        display:flex;
-        flex-direction:row;
-        overflow-x:auto;
-        gap:14px;
-    }
-
-    #zerqilo-services-list {
-        display:flex;
-        gap:14px;
-        width:max-content;
-    }
-
-    .service-card {
-        flex:0 0 220px;
-    }
-
-    .trust-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .trust-item {
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-        min-width: 0;
-    }
-
-    .why-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .contact-inner {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-}
-
-@media (min-width: 769px) and (max-width: 1250px) {
-  .header-inner {
-    gap: 18px;
-  }
-
-  .brand {
-    flex-basis: 220px;
-  }
-
-  .brand-main {
-    font-size: 40px;
-  }
-
-  .header-nav {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 8px 10px;
-    white-space: normal;
-  }
-
-  .header-nav a {
-    font-size: 14px;
-  }
-
-  .header-nav .pill {
-    padding: 10px 12px;
-  }
-}
-
-
-/* ZERQILO 2050 — transparent glass surfaces + motion */
-:root{--glass:rgba(255,255,255,.68);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.72);--cyan:#00d9ff;--deep:#062e50}
-body{
-  background:linear-gradient(135deg,rgba(232,247,255,.88),rgba(247,251,255,.72)),url("zerqilo_hero_living_room.jpg") center/cover fixed;
-  background-color:#eaf6ff;
-}
-.site-header{background:rgba(255,255,255,.76);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.8);box-shadow:0 8px 30px rgba(4,45,76,.06)}
-.trust{background:rgba(226,245,255,.64);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.trust-item{border-color:rgba(36,141,195,.14)}
-.trust-icon{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(0,125,190,.09)}
-.section{background:rgba(244,250,255,.46);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.section.why{background:rgba(220,240,252,.54)}
-.section-head h2{text-shadow:0 2px 18px rgba(4,74,117,.08)}
-.why-card{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 34px rgba(7,59,99,.07);transition:transform .35s ease,box-shadow .35s ease}
-.why-card:hover{transform:translateY(-6px);box-shadow:0 20px 42px rgba(0,143,204,.14)}
-.contact{background:linear-gradient(110deg,rgba(4,52,91,.94),rgba(0,119,190,.88));backdrop-filter:blur(20px)}
-footer{background:rgba(3,35,61,.96)}
-.hero{background:linear-gradient(rgba(8,20,35,.35),rgba(8,20,35,.35)),url("zerqilo_hero_living_room.jpg") center/cover no-repeat;}
-.hero-copy{animation:zerqiloRise .85s cubic-bezier(.2,.7,.2,1) both}
-.hero-visual{background-image:linear-gradient(90deg,rgba(3,53,91,.18),rgba(0,15,32,.04)),url("zerqilo_hero_living_room.jpg");background-size:cover;background-position:center;}
-.hero-visual:after{background:linear-gradient(90deg,rgba(0,94,151,.18),transparent 40%)}
-.hero-visual:before{content:"";position:absolute;inset:8%;border:1px solid rgba(0,224,255,.22);border-radius:28px;box-shadow:inset 0 0 36px rgba(0,210,255,.08),0 0 35px rgba(0,190,255,.12);pointer-events:none;animation:zerqiloPulse 5s ease-in-out infinite}
-.service-card{padding:0 0 22px;overflow:hidden;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 34px rgba(7,59,99,.08);transition:transform .32s ease,box-shadow .32s ease,border-color .32s ease;animation:zerqiloRise .65s both}
-.service-card:hover{transform:translateY(-8px) scale(1.015);border-color:rgba(0,190,255,.5);box-shadow:0 22px 45px rgba(0,127,191,.18)}
-.service-photo{width:100%;height:155px;display:block;object-fit:cover;background:linear-gradient(135deg,#dff5ff,#a9d8f0);}
-.service-card h3,.service-card p,.service-card strong,.service-card small,.service-card button{margin-left:20px;margin-right:20px}
-.service-card h3{margin-top:17px}
-.service-card p{min-height:42px;margin-bottom:10px}
-.service-card strong,.service-card small{display:inline-block;margin-top:7px}
-.service-card button{margin-top:14px;padding:11px 16px;border:0;border-radius:10px;background:linear-gradient(100deg,#0878c9,#00a5db);color:white;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,133,202,.2);transition:transform .2s,filter .2s}
-.service-card button:hover{background:linear-gradient(100deg,#075f9e,#0088bb);color:#fff;transform:translateY(-2px);filter:brightness(1.08)}
-#zerqilo-services-list{align-items:stretch}
-.mini-icon{background:rgba(255,255,255,.13);border-color:rgba(0,225,255,.45);box-shadow:0 0 18px rgba(0,205,255,.12);transition:transform .3s,box-shadow .3s}
-.mini:hover .mini-icon{transform:translateY(-5px);box-shadow:0 0 26px rgba(0,225,255,.32)}
-.pill,.hero-cta{transition:transform .22s,box-shadow .22s,filter .22s}
-.pill:hover,.hero-cta:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 12px 28px rgba(0,130,200,.22)}
-@keyframes zerqiloRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes zerqiloPulse{0%,100%{opacity:.55;box-shadow:inset 0 0 25px rgba(0,210,255,.04),0 0 20px rgba(0,190,255,.07)}50%{opacity:1;box-shadow:inset 0 0 40px rgba(0,210,255,.1),0 0 35px rgba(0,190,255,.16)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-@media(max-width:768px){body{background-attachment:scroll}.service-card{flex-basis:220px}.service-photo{height:135px}.trust{backdrop-filter:none}}
-
 </style>
 </head>
 
@@ -573,6 +395,33 @@ footer{background:rgba(3,35,61,.96)}
   </div>
 </section>
 
+<section class="section intelligence">
+  <div class="container">
+    <div class="section-head">
+      <h2>HOME INTELLIGENCE</h2>
+      <p>A considered visual language for the future of home care.</p>
+    </div>
+    <p class="concept-note">Visual concept only - not an active product feature</p>
+    <div class="concept-grid">
+      <article class="concept-card">
+        <div class="concept-topline"><span class="concept-mark" aria-hidden="true">DNA</span><span class="concept-label">Visual concept 01</span></div>
+        <h3>DNA</h3>
+        <p>A visual metaphor for a home&apos;s character and the care that helps it feel its best.</p>
+      </article>
+      <article class="concept-card">
+        <div class="concept-topline"><span class="concept-mark" aria-hidden="true">ID</span><span class="concept-label">Visual concept 02</span></div>
+        <h3>ID</h3>
+        <p>A visual study of the rooms, materials and details that make every home distinct.</p>
+      </article>
+      <article class="concept-card">
+        <div class="concept-topline"><span class="concept-mark" aria-hidden="true">M</span><span class="concept-label">Visual concept 03</span></div>
+        <h3>MEMORY</h3>
+        <p>A visual metaphor for continuity in care - not stored history, tracking or a customer profile.</p>
+      </article>
+    </div>
+    <p class="concept-footnote">These illustrations do not represent active features, stored home profiles, or service history.</p>
+  </div>
+</section>
 <section id="why" class="section why">
   <div class="container">
     <div class="section-head">
@@ -2651,451 +2500,7 @@ async function zerqiloViewBookingDetails(bookingId) {
 <!-- END ZERQILO MY BOOKINGS -->
 
 
-<style>
-/* ZERQILO HERO FIX */
-.hero {
-  position: relative;
-  min-height: 580px;
-  height: auto;
-  background:
-    linear-gradient(rgba(4, 20, 30, 0.38), rgba(4, 20, 30, 0.38)),
-    url("zerqilo_hero_living_room.jpg") center center / cover no-repeat !important;
-}
 
-.hero-inner {
-  min-height: 580px;
-  grid-template-columns: 46% 54%;
-  align-items: center;
-}
-
-.hero-copy {
-  min-width: 0;
-  padding: 40px 24px 40px 20px;
-  overflow-wrap: break-word;
-}
-
-.hero h1 {
-  font-size: clamp(40px, 4.5vw, 62px);
-  line-height: 1.08;
-  letter-spacing: -1px;
-  overflow-wrap: normal;
-}
-
-.hero p {
-  font-size: clamp(16px, 1.4vw, 20px);
-  line-height: 1.5;
-}
-
-.mini-services {
-  display: none !important;
-}
-
-.hero-visual {
-  min-width: 0;
-  min-height: 580px;
-  height: 100%;
-  background: none !important;
-}
-
-.hero-visual:before,
-.hero-visual:after {
-  display: none !important;
-}
-
-@media (max-width: 768px) {
-  .hero-inner {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-copy {
-    padding: 35px 20px;
-  }
-
-  .hero-visual {
-    min-height: 280px;
-  }
-}
-
-/* ZERQILO FINAL SCREEN FIT FIX */
-
-.hero {
-  min-height: 0 !important;
-  height: 540px !important;
-  max-height: 540px !important;
-  overflow: hidden !important;
-  background-position: center center !important;
-  background-size: cover !important;
-}
-
-.hero-inner {
-  min-height: 0 !important;
-  height: 100% !important;
-  max-height: 540px !important;
-  grid-template-columns: 52% 48% !important;
-  align-items: center !important;
-  overflow: hidden !important;
-}
-
-.hero-copy {
-  position: relative !important;
-  min-width: 0 !important;
-  padding: 25px 20px !important;
-  overflow: hidden !important;
-}
-
-.hero-copy h1 {
-  font-size: clamp(34px, 3.5vw, 48px) !important;
-  line-height: 1.08 !important;
-  margin: 0 0 18px !important;
-}
-
-.hero-copy p {
-  font-size: 17px !important;
-  line-height: 1.45 !important;
-}
-
-.hero-visual {
-  min-height: 0 !important;
-  height: 100% !important;
-  overflow: hidden !important;
-}
-
-.mini-services {
-  display: none !important;
-}
-
-@media (min-width: 769px) {
-  .hero {
-    height: 540px !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .hero {
-    height: auto !important;
-    max-height: none !important;
-  }
-
-  .hero-inner {
-    height: auto !important;
-    max-height: none !important;
-    grid-template-columns: 1fr !important;
-  }
-
-  .hero-copy {
-    padding: 35px 20px !important;
-  }
-
-  .hero-visual {
-    height: 300px !important;
-  }
-}
-/* ZERQILO OVERLAP AND WIDTH CORRECTION */
-html,
-body {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0;
-}
-
-.hero {
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-.hero-inner {
-  width: 100% !important;
-  max-width: 1200px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  box-sizing: border-box !important;
-}
-
-.hero-copy {
-  overflow: hidden !important;
-}
-
-.hero-copy h1 {
-  position: relative !important;
-  z-index: 5 !important;
-  font-size: clamp(32px, 3.2vw, 46px) !important;
-  line-height: 1.1 !important;
-  overflow-wrap: break-word !important;
-}
-
-.hero-copy p,
-.hero-cta {
-  position: relative !important;
-  z-index: 5 !important;
-}
-
-@media (min-width: 769px) {
-  .hero-inner {
-    grid-template-columns: 50% 50% !important;
-  }
-}
-/* ZERQILO HERO FINAL CLEANUP */
-
-.hero-copy {
-  overflow: hidden !important;
-  padding-left: 24px !important;
-}
-
-.hero-copy h1 {
-  font-size: clamp(34px, 3.2vw, 46px) !important;
-  line-height: 1.08 !important;
-  margin-bottom: 16px !important;
-}
-
-/* Hide unwanted 24/7 feature */
-.hero-copy .mini-services,
-.hero-copy .trust-item,
-.hero-copy .hero-stat {
-  display: none !important;
-}
-
-/* Make intelligence panel smaller */
-.hero-visual {
-  min-width: 0 !important;
-  overflow: hidden !important;
-}
-
-.hero-visual > * {
-  max-width: 90% !important;
-  box-sizing: border-box !important;
-}
-
-@media (min-width: 769px) {
-  .hero-inner {
-    grid-template-columns: 52% 48% !important;
-  }
-
-  .hero-copy {
-    padding-left: 30px !important;
-  }
-}
-/* ZERQILO LAPTOP WIDTH FIX */
-
-html,
-body {
-  width: 100% !important;
-  max-width: 100% !important;
-}
-
-header,
-nav,
-.navbar,
-.nav-inner,
-.nav-container {
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-header *,
-nav *,
-.navbar *,
-.nav-inner *,
-.nav-container * {
-  box-sizing: border-box;
-}
-
-.hero {
-  width: 100% !important;
-  max-width: 100% !important;
-}
-
-.hero-inner {
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-.hero-copy {
-  min-width: 0 !important;
-}
-
-.hero-visual {
-  min-width: 0 !important;
-}
-
-/* ZERQILO service card layout */
-.services-grid {
-  display: block;
-  overflow: visible;
-}
-
-#zerqilo-services-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  grid-auto-rows: 1fr;
-  gap: 24px;
-  width: 100%;
-  min-width: 0;
-}
-
-.service-card {
-  display: flex;
-  flex-direction: column;
-  flex: initial;
-  height: 100%;
-  min-width: 0;
-  width: auto;
-  padding: 0;
-  scroll-snap-align: unset;
-  overflow: hidden;
-  border: 1px solid rgba(8, 43, 70, .12);
-  border-radius: 20px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .97), rgba(244, 250, 255, .95));
-  box-shadow: 0 18px 45px rgba(4, 32, 56, .13), inset 0 1px 0 rgba(255, 255, 255, .8);
-  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
-}
-
-.service-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(0, 160, 214, .42);
-  box-shadow: 0 24px 52px rgba(4, 59, 92, .18), 0 0 0 1px rgba(0, 190, 230, .08);
-}
-
-.service-card .service-photo {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  flex: 0 0 auto;
-  object-fit: cover;
-  background: linear-gradient(135deg, #092a43, #126292);
-}
-
-.service-card .service-card-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-  padding: 22px 24px 24px;
-}
-
-.service-card .service-card-body h3 {
-  margin: 0 0 10px;
-  color: #082b46;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -.35px;
-  line-height: 1.28;
-}
-
-.service-card .service-description {
-  min-height: 0;
-  margin: 0 0 20px;
-  color: #51677a;
-  font-size: 15px;
-  line-height: 1.65;
-}
-
-.service-card .service-included {
-  flex: 1;
-  padding-top: 16px;
-  border-top: 1px solid rgba(8, 59, 91, .12);
-  color: #51677a;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.service-card .service-included h4 {
-  margin: 0 0 9px;
-  color: #0a3553;
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.service-card .service-included p {
-  margin: 0 0 8px;
-  font-size: 14px;
-}
-
-.service-card .service-included ul {
-  margin: 0;
-  padding-left: 19px;
-}
-
-.service-card .service-included li {
-  margin-bottom: 6px;
-}
-
-.service-card .service-pricing {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 7px;
-  margin-top: 20px;
-}
-
-.service-card .service-pricing strong {
-  margin: 0;
-  color: #092f4c;
-  font-size: 21px;
-  font-weight: 800;
-}
-
-.service-card .service-pricing small {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.service-card .service-card-body button {
-  width: 100%;
-  margin: 16px 0 0;
-  padding: 13px 16px;
-  border: 1px solid rgba(0, 116, 171, .16);
-  border-radius: 12px;
-  background: linear-gradient(110deg, #07517c, #087eb2);
-  box-shadow: 0 9px 22px rgba(7, 91, 135, .19);
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: .15px;
-}
-
-.service-card .service-card-body button:hover {
-  background: linear-gradient(110deg, #063e63, #066b9c);
-  box-shadow: 0 12px 26px rgba(7, 91, 135, .25);
-}
-
-.service-card .service-card-body button:focus-visible {
-  outline: 3px solid rgba(0, 190, 230, .62);
-  outline-offset: 3px;
-}
-
-@media (max-width: 640px) {
-  #zerqilo-services-list {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: auto;
-    gap: 18px;
-  }
-
-  .service-card .service-card-body {
-    padding: 20px;
-  }
-
-  .service-card .service-photo {
-    aspect-ratio: 16 / 10;
-  }
-}
-
-@media (max-width: 768px) {
-  html,
-  body {
-    overflow-x: visible !important;
-    overflow-y: visible !important;
-  }
-}
-
-@media (min-width: 769px) {
-  html,
-  body {
-    overflow-x: hidden !important;
-  }
-}
-</style>
 
 <script>
 (() => {
