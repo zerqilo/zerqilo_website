@@ -94,9 +94,27 @@ button { color: inherit; }
 .hero-cta svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .mini-services { display: none; }
 .hero-visual {
- min-width: 0; min-height: 570px; margin: 24px calc(50% - 50vw) 24px -12px;
+  min-width: 0; min-height: 570px; margin: 24px calc(50% - 50vw) 24px -12px;
   border-radius: 5px; background-image: url("hero-living-room.jpg");
   background-position: center 54%; background-repeat: no-repeat; background-size: cover;
+}
+@media (min-width: 821px) {
+  .hero {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 48px 0 0;
+    z-index: -1;
+    background: var(--ivory);
+    box-shadow: 0 12px 28px rgba(16, 43, 67, 0.14);
+    pointer-events: none;
+  }
+
+  .hero-visual { margin-right: calc(96px + min(-4.5vw, calc(640px - 50vw))); background-position: right 54%; background-size: contain; }
 }
 
 /* Reusable section rhythm and understated service cards. */
@@ -363,11 +381,6 @@ footer { padding: 26px 0; background: #071a2a; color: #eef2f1; }
     <div class="hero-copy">
       <h1>Book Your<br>Cleaning</h1>
       <p>Tell us what you need. We’ll contact you with the next steps and quotation.</p>
-
-      <a class="hero-cta" href="https://wa.me/919503140757" target="_blank">
-        <svg viewBox="0 0 32 32"><path d="M27 5A13 13 0 0 0 6 23L4 29l6-2a13 13 0 1 0 17-22z"/><path d="M12 11c1 4 5 8 9 9"/></svg>
-        WhatsApp Booking
-      </a>
 
       <div class="mini-services">
         <div class="mini"><div class="mini-icon">🛋️</div><span>Sofa<br>Cleaning</span></div>
