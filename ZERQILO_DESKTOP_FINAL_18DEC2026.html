@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZERQILO | Home Cleaning Services in Pune</title>
+<meta name="description" content="ZERQILO provides professional home cleaning services in Pune.">
+<meta name="theme-color" content="#073b63">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://qwjanxcnwaenjrimhczx.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_f58_CZbLvmdHoWSAXTVOmw_v2xntbiA";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+</script>
+
+<style>
+:root {
+  color-scheme: light;
+  --navy: #102b43;
+  --navy-deep: #0a2034;
+  --ink: #1d3448;
+  --muted: #647483;
+  --ivory: #faf8f2;
+  --paper: #fffefa;
+  --line: #e7e4dc;
+  --soft: #f3f5f3;
+  --cyan: #54bfd0;
+  --cyan-dark: #217f91;
+  --green: #2f7864;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 104px; }
+body {
+  width: 100%; max-width: 100%; margin: 0; overflow-x: clip;
+  background: var(--paper); color: var(--ink);
+  font-family: Inter, "Aptos", "Segoe UI", Arial, sans-serif;
+  font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { color: inherit; }
+.container { width: min(1280px, 91%); margin-inline: auto; }
+
+/* A quiet, translucent masthead with a clear mobile menu. */
+.site-header {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255, 254, 250, .94);
+  border-bottom: 1px solid rgba(16, 43, 67, .09);
+  box-shadow: 0 6px 24px rgba(16, 43, 67, .045);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.header-inner { min-height: 88px; display: flex; align-items: center; gap: 30px; }
+.header-brand-row { display: contents; }
+.brand { flex: 0 0 auto; display: block; min-width: 190px; }
+.brand-main { color: var(--navy); font-size: 35px; font-weight: 850; line-height: 1; letter-spacing: .075em; }
+.brand-main span { color: var(--cyan-dark); }
+.brand-sub { margin-top: 5px; color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .095em; text-transform: uppercase; }
+.mobile-menu-toggle { display: none; }
+.header-nav { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; justify-content: flex-end; gap: 26px; }
+.nav { display: flex; align-items: center; gap: clamp(12px, 1.7vw, 25px); white-space: nowrap; }
+.nav a { color: #435668; font-size: 13px; font-weight: 650; transition: color .2s ease; }
+.nav a:hover, .nav a:focus-visible { color: var(--cyan-dark); }
+.mobile-actions { display: flex; align-items: center; gap: 8px; }
+.pill {
+  min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 9px 14px; border: 1px solid transparent; border-radius: 999px;
+  color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.pill:hover, .pill:focus-visible { transform: translateY(-1px); box-shadow: 0 7px 18px rgba(16, 43, 67, .13); }
+.login, .create { background: var(--navy); }
+.call { background: #eaf3f1; border-color: #d7e8e4; color: #285d52; }
+.whatsapp { background: var(--cyan-dark); }
+
+/* The original four service assurances remain together in a calm trust strip. */
+.trust { background: var(--ivory); border-block: 1px solid var(--line); }
+.trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.trust-item { min-width: 0; min-height: 116px; display: flex; align-items: center; gap: 14px; padding: 20px 19px; border-right: 1px solid var(--line); }
+.trust-item:last-child { border-right: 0; }
+.trust-icon { flex: 0 0 48px; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #d5e6e5; border-radius: 50%; background: #edf5f2; color: var(--cyan-dark); }
+.trust-icon svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.trust-title { margin-bottom: 2px; color: var(--navy); font-size: 13px; font-weight: 750; line-height: 1.35; }
+.trust-text { color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+/* Bright, original room photography is used without overlays or image effects. */
+.hero { background: var(--ivory); color: var(--navy); }
+.hero-inner { min-height: 570px; display: grid; grid-template-columns: .88fr 1.12fr; align-items: stretch; gap: clamp(28px, 5vw, 72px); }
+.hero-copy { align-self: center; min-width: 0; padding: 58px 0; animation: gentleRise .65s ease both; }
+.hero h1 { max-width: 560px; margin: 0 0 22px; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: clamp(48px, 5.2vw, 72px); font-weight: 500; letter-spacing: -.055em; line-height: .99; }
+.hero p { max-width: 440px; margin: 0 0 28px; color: #5a6c78; font-size: 17px; line-height: 1.7; }
+.hero-cta { min-height: 52px; display: inline-flex; align-items: center; gap: 11px; padding: 13px 20px; border-radius: 5px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 750; letter-spacing: .01em; transition: transform .2s ease, background-color .2s ease; }
+.hero-cta:hover, .hero-cta:focus-visible { transform: translateY(-2px); background: var(--cyan-dark); }
+.hero-cta svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.mini-services { display: none; }
+.hero-visual {
+  min-width: 0; min-height: 570px; margin: 24px 0 24px;
+  border-radius: 5px; background-image: url("hero-living-room.jpg");
+  background-position: center 54%; background-repeat: no-repeat; background-size: cover;
+}
+
+/* Reusable section rhythm and understated service cards. */
+.section { padding: clamp(64px, 7.5vw, 104px) 0; background: var(--paper); }
+.section-head { max-width: 680px; margin: 0 auto 42px; text-align: center; }
+.section-head h2 { margin: 0 0 11px; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 4vw, 48px); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; }
+.section-head p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.services-grid { display: block; width: 100%; overflow: visible; }
+#zerqilo-services-list { display: grid; width: 100%; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); align-items: stretch; gap: 22px; }
+.service-card { min-width: 0; width: auto; height: 100%; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: 0 9px 26px rgba(16, 43, 67, .045); transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; animation: gentleRise .55s ease both; }
+.service-card:hover { transform: translateY(-4px); border-color: #c8dfe0; box-shadow: 0 16px 34px rgba(16, 43, 67, .09); }
+.service-photo { width: 100%; aspect-ratio: 16 / 10; display: block; flex: 0 0 auto; object-fit: cover; background: #edf1ed; }
+.service-card-body { min-width: 0; flex: 1; display: flex; flex-direction: column; padding: 21px 22px 22px; }
+.service-card-body h3 { margin: 0 0 8px; color: var(--navy); font-size: 19px; font-weight: 720; line-height: 1.35; overflow-wrap: anywhere; }
+.service-description { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.service-included { flex: 1; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.service-included h4 { margin: 0 0 8px; color: var(--navy); font-size: 12px; font-weight: 750; }
+.service-included p { margin: 0 0 7px; }
+.service-included ul { margin: 0; padding-left: 18px; }
+.service-included li { margin-bottom: 5px; }
+.service-pricing { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; margin-top: 18px; }
+.service-pricing strong { color: var(--navy); font-size: 20px; font-weight: 750; }
+.service-pricing small { color: var(--muted); font-size: 12px; }
+.service-card-body button { width: 100%; min-height: 45px; margin-top: 15px; padding: 11px 15px; border: 0; border-radius: 4px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; transition: background-color .2s ease, transform .2s ease; }
+.service-card-body button:hover { transform: translateY(-1px); background: var(--cyan-dark); color: #fff; }
+.service-card-body button:focus-visible, a:focus-visible, .mobile-menu-toggle:focus-visible { outline: 3px solid rgba(84, 191, 208, .6); outline-offset: 3px; }
+
+/* DNA / ID / MEMORY are explicitly presented as visual concepts only. */
+.intelligence { background: var(--ivory); border-block: 1px solid var(--line); }
+.intelligence .section-head { margin-bottom: 34px; }
+.concept-note { width: fit-content; max-width: 100%; margin: -12px auto 30px; padding: 7px 12px; border: 1px solid #dbe8e3; border-radius: 999px; background: #fffefa; color: #526a67; font-size: 11px; font-weight: 650; text-align: center; }
+.concept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.concept-card { min-width: 0; padding: 25px 24px 26px; border: 1px solid #e3e5dc; border-radius: 7px; background: rgba(255, 254, 250, .86); }
+.concept-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.concept-mark { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid #d7e7e4; border-radius: 50%; color: var(--cyan-dark); background: #edf5f2; font-family: Georgia, serif; font-size: 16px; font-weight: 700; letter-spacing: .04em; }
+.concept-label { color: #71807f; font-size: 9px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.concept-card h3 { margin: 0 0 8px; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-weight: 500; }
+.concept-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.concept-footnote { margin: 24px 0 0; color: #77827f; font-size: 11px; line-height: 1.6; text-align: center; }
+
+/* Why ZERQILO and clear contact close. */
+.why { background: #f5f6f2; }
+.why-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.why-card { min-width: 0; padding: 23px 20px; border: 1px solid #e4e6df; border-radius: 6px; background: var(--paper); }
+.why-card strong { display: block; margin-bottom: 8px; color: var(--navy); font-size: 14px; line-height: 1.45; }
+.why-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.contact { background: var(--navy-deep); color: #fff; }
+.contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.contact h2 { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 3.8vw, 42px); font-weight: 500; letter-spacing: -.025em; line-height: 1.15; }
+.contact p { margin: 0; color: #d0dbe0; font-size: 14px; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-actions .call { border-color: rgba(255,255,255,.25); background: transparent; color: white; }
+.contact-actions .whatsapp { background: var(--cyan-dark); }
+footer { padding: 26px 0; background: #071a2a; color: #eef2f1; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; font-size: 13px; }
+.small { margin-top: 4px; color: #aab8bf; font-size: 11px; }
+
+/* Keep the existing booking views visually aligned without changing their scripts. */
+#zerqilo-my-bookings {
+  padding: clamp(24px, 4vw, 42px) !important;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgba(16, 43, 67, .07);
+}
+#zerqilo-my-bookings h2 { color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: clamp(28px, 3.4vw, 38px); font-weight: 500; }
+#zerqilo-my-bookings p { color: var(--muted) !important; }
+#zerqilo-my-bookings .zerqilo-booking-tab {
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+#zerqilo-my-bookings .zerqilo-booking-tab:hover { border-color: #b7d5d7; }
+#zerqilo-my-bookings .zerqilo-booking-tab.active { border-color: var(--navy); background: var(--navy); color: #fff; }
+#zerqilo-my-bookings #zerqilo-close-bookings { min-height: 40px; border: 1px solid var(--line) !important; border-radius: 999px !important; background: #fff !important; color: var(--cyan-dark) !important; }
+#zerqilo-bookings-list > div[data-booking-status] {
+  border-color: var(--line) !important;
+  border-radius: 8px !important;
+  background: var(--paper) !important;
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(16, 43, 67, .05);
+}
+#zerqilo-bookings-list > div[data-booking-status] button { border-radius: 5px !important; background: var(--navy) !important; }
+
+#zerqilo-service-options,
+#zerqilo-booking-cart,
+#zerqilo-booking-details,
+#zerqilo-booking-details-view { background: rgba(10, 32, 52, .56) !important; }
+#zerqilo-service-options > div,
+#zerqilo-booking-cart > div,
+#zerqilo-booking-details > div,
+#zerqilo-booking-details-view > div {
+  border: 1px solid var(--line);
+  border-radius: 10px !important;
+  background: var(--paper) !important;
+  color: var(--ink);
+  box-shadow: 0 22px 60px rgba(7, 26, 42, .2) !important;
+}
+#zerqilo-service-options h2,
+#zerqilo-booking-details h2,
+#zerqilo-booking-details-view h2 { color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+#zerqilo-service-options #zerqilo-add-selected,
+#zerqilo-booking-details #zerqilo-save-address { border-radius: 5px !important; background: var(--navy) !important; }
+#zerqilo-service-options #zerqilo-cancel-options,
+#zerqilo-booking-details #zerqilo-close-booking { border-radius: 5px !important; background: #fff !important; color: var(--ink) !important; }
+
+/* Existing authentication modal keeps its original controls and behavior. */
+#zerqiloAuthModal { display: none; position: fixed; inset: 0; z-index: 9999; align-items: center; justify-content: center; padding: 20px; background: rgba(7, 26, 42, .62); }
+.auth-box { width: min(430px, 100%); padding: 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: 0 22px 70px rgba(7, 26, 42, .25); }
+.auth-box h2 { margin: 0 0 8px; color: var(--navy); }
+.auth-box input { width: 100%; margin: 8px 0; padding: 12px; border: 1px solid #d6ddd9; border-radius: 5px; }
+.auth-primary, .auth-close { width: 100%; margin-top: 10px; padding: 12px; border: 0; border-radius: 5px; background: var(--navy); color: #fff; font-weight: 700; cursor: pointer; }
+.auth-close { border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.auth-link { width: 100%; margin-top: 8px; padding: 8px 0; border: 0; background: transparent; color: var(--cyan-dark); font-weight: 700; cursor: pointer; text-align: center; text-decoration: underline; }
+.auth-link:disabled { opacity: .6; cursor: wait; text-decoration: none; }
+
+@keyframes gentleRise { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
+@media (max-width: 1100px) {
+  .header-inner { gap: 18px; }
+  .header-nav { gap: 15px; }
+  .nav { gap: 12px; }
+  .mobile-actions { gap: 5px; }
+  .pill { padding-inline: 10px; font-size: 11px; }
+  .trust-item { gap: 10px; padding-inline: 12px; }
+  .trust-icon { flex-basis: 42px; width: 42px; height: 42px; }
+  .trust-title { font-size: 12px; }
+  .trust-text { font-size: 10px; }
+  .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  html { scroll-padding-top: 86px; }
+  .header-inner { min-height: 0; flex-direction: column; align-items: stretch; gap: 0; padding-block: 12px; }
+  .header-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { min-width: 0; }
+  .brand-main { font-size: 31px; }
+  .mobile-menu-toggle { width: 42px; height: 42px; display: inline-flex; flex: 0 0 42px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); cursor: pointer; }
+  .mobile-menu-toggle span { width: 18px; height: 2px; border-radius: 2px; background: var(--navy); }
+  .header-nav { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding-top: 10px; }
+  .nav { display: none; flex-direction: column; align-items: stretch; gap: 2px; white-space: normal; }
+  .nav.is-open { display: flex; }
+  .nav a { min-height: 40px; display: flex; align-items: center; padding: 7px 9px; border-radius: 4px; font-size: 14px; }
+  .mobile-actions { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 7px; }
+  .mobile-actions .pill { min-height: 38px; padding: 8px 12px; font-size: 11px; }
+  .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-item { min-height: 90px; border-bottom: 1px solid var(--line); }
+  .trust-item:nth-child(2) { border-right: 0; }
+  .trust-item:nth-last-child(-n+2) { border-bottom: 0; }
+  .hero-inner { min-height: 0; grid-template-columns: 1fr; gap: 0; }
+  .hero-copy { padding: 54px 0 38px; }
+  .hero h1 { max-width: 580px; font-size: clamp(46px, 10vw, 66px); }
+  .hero p { max-width: 540px; font-size: 16px; }
+  .hero-visual { min-height: 390px; margin: 0 0 24px; background-position: center 55%; }
+  .concept-grid { grid-template-columns: 1fr; gap: 12px; }
+  .concept-card { padding: 20px; }
+  .concept-topline { margin-bottom: 16px; }
+  .contact-inner { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 560px) {
+  .container { width: 90%; }
+  .trust-grid { grid-template-columns: 1fr; }
+  .trust-item, .trust-item:nth-child(2), .trust-item:nth-last-child(-n+2) { min-height: 76px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .trust-item:last-child { border-bottom: 0; }
+  .trust-icon { flex-basis: 40px; width: 40px; height: 40px; }
+  .trust-title { font-size: 12px; }
+  .trust-text { font-size: 10px; }
+  .hero-copy { padding: 42px 0 30px; }
+  .hero h1 { font-size: clamp(43px, 12vw, 58px); }
+  .hero p { font-size: 15px; }
+  .hero-visual { min-height: 300px; margin-bottom: 18px; background-position: center center; }
+  .section { padding: 62px 0; }
+  .section-head { margin-bottom: 30px; }
+  #zerqilo-services-list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .service-card-body { padding: 19px; }
+  .why-grid { grid-template-columns: 1fr; gap: 11px; }
+  .contact-actions { width: 100%; }
+  .footer-inner { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="header-brand-row">
+      <a class="brand" href="#">
+        <div class="brand-main">ZERQI<span>LO</span></div>
+        <div class="brand-sub">Home Cleaning Services</div>
+      </a>
+
+      <button
+        id="zerqilo-mobile-menu-button"
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-controls="zerqilo-mobile-nav"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="header-nav">
+      <nav class="nav" id="zerqilo-mobile-nav">
+        <a href="#services" onclick="toggleZerqiloServices(); return false;">Services</a>
+        <a href="#why">Why ZERQILO</a>
+        <a href="#booking">Book Now</a>
+        <a href="#contact">Contact</a>
+        <a href="#" onclick="zerqiloShowMyBookings(); return false;">My Bookings</a>
+      </nav>
+
+      <div class="mobile-actions">
+        <a href="#" class="pill login" onclick="zerqiloShowAuth('login');return false;">Login</a>
+        <a href="#" class="pill create" onclick="zerqiloShowAuth('signup');return false;">Create Account</a>
+        <a href="tel:+919503140757" class="pill call">☎ Call Now</a>
+        <a href="https://wa.me/919503140757" target="_blank" class="pill whatsapp">◉ WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="trust">
+  <div class="container trust-grid">
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 48 48"><circle cx="17" cy="16" r="7"/><circle cx="32" cy="18" r="6"/><path d="M5 39c1-8 5-12 12-12s11 4 12 12M27 29c7-1 12 2 14 10"/></svg>
+      </div>
+      <div><div class="trust-title">Trained Professionals</div><div class="trust-text">Service-focused team for home cleaning jobs.</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 48 48"><path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11l15-6z"/><path d="m16 24 5 5 11-12"/></svg>
+      </div>
+      <div><div class="trust-title">Quality Assured</div><div class="trust-text">We aim for visible, consistent cleaning results.</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 48 48"><rect x="8" y="11" width="32" height="30" rx="4"/><path d="M15 6v10M33 6v10M8 20h32M16 29h7M16 35h13"/></svg>
+      </div>
+      <div><div class="trust-title">Convenient Booking</div><div class="trust-text">Book quickly through WhatsApp or phone.</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 48 48"><path d="M24 43s14-13 14-24A14 14 0 1 0 10 19c0 11 14 24 14 24z"/><circle cx="24" cy="19" r="4"/></svg>
+      </div>
+      <div><div class="trust-title">Pune Service Area</div><div class="trust-text">Home-service model for Pune and nearby areas.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="hero" id="booking">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <h1>Book Your<br>Cleaning</h1>
+      <p>Tell us what you need. We’ll contact you with the next steps and quotation.</p>
+
+      <a class="hero-cta" href="https://wa.me/919503140757" target="_blank">
+        <svg viewBox="0 0 32 32"><path d="M27 5A13 13 0 0 0 6 23L4 29l6-2a13 13 0 1 0 17-22z"/><path d="M12 11c1 4 5 8 9 9"/></svg>
+        WhatsApp Booking
+      </a>
+
+      <div class="mini-services">
+        <div class="mini"><div class="mini-icon">🛋️</div><span>Sofa<br>Cleaning</span></div>
+        <div class="mini"><div class="mini-icon">🛏️</div><span>Mattress<br>Cleaning</span></div>
+        <div class="mini"><div class="mini-icon">🧹</div><span>Carpet<br>Cleaning</span></div>
+        <div class="mini"><div class="mini-icon">🚿</div><span>Bathroom<br>Cleaning</span></div>
+        <div class="mini"><div class="mini-icon">🏠</div><span>Vacant Flat<br>Cleaning</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-label="ZERQILO living room cleaning visual"></div>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Our Cleaning Services</h2>
+      <p>Professional home cleaning services for a healthier and happier home.</p>
+    </div>
+
+    <div class="services-grid">
+   <div id="zerqilo-services-list"></div>
+    </div>   
+  </div>
+</section>
+
+<section class="section intelligence">
+  <div class="container">
+    <div class="section-head">
+      <h2>HOME INTELLIGENCE</h2>
+      <p>A considered visual language for the future of home care.</p>
+    </div>
+    <p class="concept-note">Visual concept only - not an active product feature</p>
+    <div class="concept-grid">
+      <article class="concept-card">
+        <div class="concept-topline"><span class="concept-mark" aria-hidden="true">DNA</span><span class="concept-label">Visual concept 01</span></div>
+        <h3>DNA</h3>
+        <p>A visual metaphor for a home&apos;s character and the care that helps it feel its best.</p>
+      </article>
+      <article class="concept-card">
+        <div class="concept-topline"><span class="concept-mark" aria-hidden="true">ID</span><span class="concept-label">Visual concept 02</span></div>
+        <h3>ID</h3>
+        <p>A visual study of the rooms, materials and details that make every home distinct.</p>
+      </article>
+      <article class="concept-card">
+        <div class="concept-topline"><span class="concept-mark" aria-hidden="true">M</span><span class="concept-label">Visual concept 03</span></div>
+        <h3>MEMORY</h3>
+        <p>A visual metaphor for continuity in care - not stored history, tracking or a customer profile.</p>
+      </article>
+    </div>
+    <p class="concept-footnote">These illustrations do not represent active features, stored home profiles, or service history.</p>
+  </div>
+</section>
+<section id="why" class="section why">
+  <div class="container">
+    <div class="section-head">
+      <h2>Why Choose ZERQILO?</h2>
+      <p>Simple booking. Professional service. Clear communication.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><strong>✓ Trained Professionals</strong><p>Service-focused team for home cleaning jobs.</p></div>
+      <div class="why-card"><strong>✓ Quality Assured</strong><p>We aim for visible, consistent cleaning results.</p></div>
+      <div class="why-card"><strong>✓ Convenient Booking</strong><p>Book quickly through WhatsApp or phone.</p></div>
+      <div class="why-card"><strong>✓ Pune Service Area</strong><p>Home-service model for Pune and nearby areas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section contact">
+  <div class="container contact-inner">
+    <div>
+      <h2>Ready to book your cleaning?</h2>
+      <p>Contact ZERQILO for service availability and quotation.</p>
+    </div>
+    <div class="contact-actions">
+      <a class="pill call" href="tel:+919503140757">☎ Call Now</a>
+      <a class="pill whatsapp" href="https://wa.me/919503140757" target="_blank">◉ WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div><strong>ZERQILO Home Cleaning Services</strong><div class="small">Clean Spaces. Better Living.</div></div>
+    <div><strong>+91 95031 40757</strong><div class="small">Pune City & Nearby Areas</div></div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL: existing ZERQILO authentication preserved -->
+<div id="zerqiloAuthModal">
+  <div class="auth-box">
+    <h2 id="zerqiloAuthTitle">Login to ZERQILO</h2>
+
+    <input id="zerqiloName" type="text" placeholder="Full Name" style="display:none">
+    <input id="zerqiloEmail" type="email" placeholder="Email Address">
+    <input id="zerqiloPassword" type="password" placeholder="Password">
+    <input id="zerqiloNewPassword" type="password" placeholder="New Password" autocomplete="new-password" style="display:none">
+    <input id="zerqiloConfirmPassword" type="password" placeholder="Confirm New Password" autocomplete="new-password" style="display:none">
+
+    <button
+      id="zerqiloResendVerification"
+      class="auth-link"
+      type="button"
+      onclick="zerqiloResendVerificationEmail()"
+      style="display:none"
+    >Resend Verification Email</button>
+
+    <button
+      id="zerqiloForgotPassword"
+      class="auth-link"
+      type="button"
+      onclick="zerqiloShowAuth('forgot-password')"
+      style="display:none"
+    >Forgot Password?</button>
+
+    <button id="zerqiloSubmitAuthButton" class="auth-primary" onclick="zerqiloSubmitAuth()">Continue</button>
+    <button
+      id="zerqiloResetPasswordButton"
+      class="auth-primary"
+      type="button"
+      onclick="zerqiloRequestPasswordReset()"
+      style="display:none"
+    >Send Reset Link</button>
+    <button
+      id="zerqiloUpdatePasswordButton"
+      class="auth-primary"
+      type="button"
+      onclick="zerqiloUpdatePassword()"
+      style="display:none"
+    >Update Password</button>
+    <button class="auth-close" onclick="zerqiloCloseAuth()">Close</button>
+
+    <p id="zerqiloAuthMessage" role="status" aria-live="polite" style="margin-top:12px;font-size:14px"></p>
+  </div>
+</div>
+
+<script>
+let zerqiloAuthMode = "login";
+let zerqiloVerificationResendInProgress = false;
+let zerqiloAuthSubmissionInProgress = false;
+let zerqiloPasswordUpdateInProgress = false;
+const ZERQILO_AUTH_REDIRECT_URL = "https://zerqilo.github.io/zerqilo_website/";
+
+function zerqiloShowAuth(mode){
+  const isLogin = mode === "login";
+  const isSignup = mode === "signup";
+  const isForgotPassword = mode === "forgot-password";
+  const isPasswordRecovery = mode === "password-recovery";
+
+  zerqiloAuthMode = mode;
+  document.getElementById("zerqiloAuthModal").style.display = "flex";
+  document.getElementById("zerqiloAuthTitle").textContent =
+    isLogin ? "Login to ZERQILO" :
+    isSignup ? "Create ZERQILO Account" :
+    isForgotPassword ? "Reset Your Password" : "Choose a New Password";
+  document.getElementById("zerqiloName").style.display =
+    isSignup ? "block" : "none";
+  document.getElementById("zerqiloEmail").style.display =
+    isPasswordRecovery ? "none" : "block";
+  document.getElementById("zerqiloPassword").style.display =
+    isLogin || isSignup ? "block" : "none";
+  document.getElementById("zerqiloNewPassword").style.display =
+    isPasswordRecovery ? "block" : "none";
+  document.getElementById("zerqiloConfirmPassword").style.display =
+    isPasswordRecovery ? "block" : "none";
+  document.getElementById("zerqiloResendVerification").style.display =
+    isLogin ? "block" : "none";
+  document.getElementById("zerqiloForgotPassword").style.display =
+    isLogin ? "block" : "none";
+  document.getElementById("zerqiloSubmitAuthButton").style.display =
+    isLogin || isSignup ? "block" : "none";
+  document.getElementById("zerqiloResetPasswordButton").style.display =
+    isForgotPassword ? "block" : "none";
+  document.getElementById("zerqiloUpdatePasswordButton").style.display =
+    isPasswordRecovery ? "block" : "none";
+  document.getElementById("zerqiloAuthMessage").textContent = "";
+}
+
+function zerqiloCloseAuth(){
+  document.getElementById("zerqiloAuthModal").style.display = "none";
+}
+
+async function zerqiloSubmitAuth(){
+  if(zerqiloAuthSubmissionInProgress) return;
+
+  const email = document.getElementById("zerqiloEmail").value.trim();
+  const password = document.getElementById("zerqiloPassword").value;
+  const name = document.getElementById("zerqiloName").value.trim();
+  const message = document.getElementById("zerqiloAuthMessage");
+  const submitButton = document.getElementById("zerqiloSubmitAuthButton");
+  const isSignup = zerqiloAuthMode === "signup";
+
+  if(!email || !password){
+    message.textContent = "Please enter email and password.";
+    return;
+  }
+
+  if(isSignup && !name){
+    message.textContent = "Please enter your full name.";
+    return;
+  }
+
+  const getErrorMessage = (error, requestFailed = false) => {
+    const detail = String(error?.message || error?.code || "");
+    const normalized = detail.toLowerCase();
+
+    if(!isSignup &&
+       (normalized.includes("email not confirmed") ||
+        normalized.includes("email_not_confirmed"))){
+      return "Please verify your email before logging in. Use Resend Verification Email to request another link.";
+    }
+
+    if(!isSignup &&
+       (normalized.includes("invalid login credentials") ||
+        normalized.includes("invalid_credentials"))){
+      return "Email or password is incorrect.";
+    }
+
+    if(isSignup &&
+       (normalized.includes("already registered") ||
+        normalized.includes("user already exists"))){
+      return "An account with this email already exists. Please log in or reset your password.";
+    }
+
+    if(requestFailed){
+      if(/network|fetch|timeout|timed out|connection/.test(normalized)){
+        return "A network error interrupted the request. Check your connection and try again.";
+      }
+
+      return `Unable to ${isSignup ? "create your account" : "log in"} right now. Please try again.`;
+    }
+
+    return detail ||
+      `Unable to ${isSignup ? "create your account" : "log in"}. Please try again.`;
+  };
+
+  zerqiloAuthSubmissionInProgress = true;
+  submitButton.disabled = true;
+  submitButton.textContent = "Please wait...";
+  message.textContent = "Please wait...";
+
+  try{
+    if(isSignup){
+      const {error} = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options:{
+          data:{full_name:name},
+          emailRedirectTo:ZERQILO_AUTH_REDIRECT_URL
+        }
+      });
+
+      if(error){
+        message.textContent = getErrorMessage(error);
+        return;
+      }
+
+      message.textContent =
+        "Account created. Please check your email for confirmation.";
+    }else{
+      const {error} = await supabaseClient.auth.signInWithPassword({
+        email,password
+      });
+
+      if(error){
+        message.textContent = getErrorMessage(error);
+        return;
+      }
+
+      message.textContent = "Login successful.";
+      setTimeout(zerqiloCloseAuth,1000);
+    }
+  }catch(error){
+    console.error("ZERQILO authentication request failed:", error);
+    message.textContent = getErrorMessage(error, true);
+  }finally{
+    zerqiloAuthSubmissionInProgress = false;
+    submitButton.disabled = false;
+    submitButton.textContent = "Continue";
+  }
+}
+
+async function zerqiloRequestPasswordReset(){
+  const emailInput = document.getElementById("zerqiloEmail");
+  const resetButton = document.getElementById("zerqiloResetPasswordButton");
+  const message = document.getElementById("zerqiloAuthMessage");
+  const email = emailInput.value.trim();
+
+  if(!email){
+    message.textContent = "Enter your email address to request a password reset.";
+    emailInput.focus();
+    return;
+  }
+
+  if(!emailInput.checkValidity()){
+    message.textContent = "Enter a valid email address.";
+    emailInput.focus();
+    return;
+  }
+
+  resetButton.disabled = true;
+  resetButton.textContent = "Sending...";
+  message.textContent = "Requesting password reset...";
+
+  try{
+    const {error} = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo:ZERQILO_AUTH_REDIRECT_URL
+    });
+
+    if(error){
+      console.error("Password reset request error:", error);
+      message.textContent = "Unable to request a password reset. " + error.message;
+      return;
+    }
+
+    message.textContent =
+      "If an account exists for this email, password reset instructions have been sent.";
+  }catch(error){
+    console.error("Password reset request failed:", error);
+    const detail = error instanceof Error ? error.message : String(error);
+    message.textContent = "Unable to request a password reset. " + detail;
+  }finally{
+    resetButton.disabled = false;
+    resetButton.textContent = "Send Reset Link";
+  }
+}
+
+async function zerqiloUpdatePassword(){
+  if(zerqiloPasswordUpdateInProgress) return;
+
+  const newPasswordInput = document.getElementById("zerqiloNewPassword");
+  const confirmPasswordInput = document.getElementById("zerqiloConfirmPassword");
+  const updateButton = document.getElementById("zerqiloUpdatePasswordButton");
+  const message = document.getElementById("zerqiloAuthMessage");
+  const password = newPasswordInput.value;
+  const confirmPassword = confirmPasswordInput.value;
+
+  if(!password || !confirmPassword){
+    message.textContent = "Enter and confirm your new password.";
+    return;
+  }
+
+  if(password !== confirmPassword){
+    message.textContent = "The new passwords do not match.";
+    confirmPasswordInput.focus();
+    return;
+  }
+
+  zerqiloPasswordUpdateInProgress = true;
+  updateButton.disabled = true;
+  updateButton.textContent = "Updating...";
+  message.textContent = "Updating your password...";
+
+  try{
+    const {error} = await supabaseClient.auth.updateUser({password});
+
+    if(error){
+      console.error("Password update error:", error);
+      message.textContent = "Unable to update your password. " + error.message;
+      return;
+    }
+
+    newPasswordInput.value = "";
+    confirmPasswordInput.value = "";
+    message.textContent = "Your password was updated successfully.";
+  }catch(error){
+    console.error("Password update failed:", error);
+    const detail = error instanceof Error ? error.message : String(error);
+    message.textContent = "Unable to update your password. " + detail;
+  }finally{
+    zerqiloPasswordUpdateInProgress = false;
+    updateButton.disabled = false;
+    updateButton.textContent = "Update Password";
+  }
+}
+
+async function zerqiloResendVerificationEmail(){
+  if(zerqiloVerificationResendInProgress) return;
+
+  const emailInput = document.getElementById("zerqiloEmail");
+  const resendButton = document.getElementById("zerqiloResendVerification");
+  const message = document.getElementById("zerqiloAuthMessage");
+  const email = emailInput.value.trim();
+
+  if(!email){
+    message.textContent = "Enter your registered email address above.";
+    emailInput.focus();
+    return;
+  }
+
+  if(!emailInput.checkValidity()){
+    message.textContent = "Enter a valid registered email address.";
+    emailInput.focus();
+    return;
+  }
+
+  zerqiloVerificationResendInProgress = true;
+  resendButton.disabled = true;
+  resendButton.textContent = "Sending...";
+  message.textContent = "Sending verification email...";
+
+  try{
+    const {error} = await supabaseClient.auth.resend({
+      type:"signup",
+      email,
+      options:{emailRedirectTo:ZERQILO_AUTH_REDIRECT_URL}
+    });
+
+    if(error){
+      console.error("Verification email resend error:", error);
+      message.textContent =
+        "Could not resend verification email. " + error.message;
+      return;
+    }
+
+    message.textContent =
+      "If this address has an unverified account, a verification email has been sent. Check your inbox and spam folder.";
+  }catch(error){
+    console.error("Verification email resend failed:", error);
+    const detail = error instanceof Error ? error.message : String(error);
+    message.textContent = "Unable to resend verification email. " + detail;
+  }finally{
+    zerqiloVerificationResendInProgress = false;
+    resendButton.disabled = false;
+    resendButton.textContent = "Resend Verification Email";
+  }
+}
+
+async function zerqiloSyncCustomerProfile(user){
+  if(!user) return;
+
+  const fullName = user.user_metadata?.full_name || "";
+  const email = user.email || "";
+
+  const {error} = await supabaseClient
+    .from("customers")
+    .upsert(
+      {auth_user_id:user.id,name:fullName,email:email},
+      {onConflict:"auth_user_id"}
+    );
+
+  if(error) console.error("ZERQILO profile sync error:",error);
+  else console.log("ZERQILO customer profile synced.");
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event === "PASSWORD_RECOVERY"){
+    zerqiloShowAuth("password-recovery");
+    document.getElementById("zerqiloAuthMessage").textContent =
+      "Enter and confirm your new password.";
+  }
+
+  if(event === "SIGNED_IN" && session?.user){
+    setTimeout(()=>zerqiloSyncCustomerProfile(session.user),0);
+  }
+});
+  
+function getZerqiloServiceImage(serviceName){
+  const name=String(serviceName||"").toLowerCase();
+  const images=[
+    {match:/^sofa cleaning$/,url:"https://images.pexels.com/photos/4401538/pexels-photo-4401538.jpeg?auto=compress&cs=tinysrgb&w=900",alt:"Upholstery vacuum nozzle cleaning a sofa cushion."},
+    {match:/^mattress cleaning$/,url:"https://images.pexels.com/photos/14675103/pexels-photo-14675103.jpeg?auto=compress&cs=tinysrgb&w=900",alt:"Professional cleaner vacuuming a mattress at home."},
+    {match:/^carpet cleaning$/,url:"https://images.pexels.com/photos/9462139/pexels-photo-9462139.jpeg?auto=compress&cs=tinysrgb&w=900",alt:"Vacuum cleaner removing dust from a carpet."},
+    {match:/^occupied flat cleaning$/,url:"https://images.pexels.com/photos/6195275/pexels-photo-6195275.jpeg?auto=compress&cs=tinysrgb&w=900",alt:"Professional cleaner vacuuming a furnished living room."},
+    {match:/^vacant flat cleaning$/,url:"https://images.pexels.com/photos/9462135/pexels-photo-9462135.jpeg?auto=compress&cs=tinysrgb&w=900",alt:"Cleaner vacuuming the floor of a mostly empty room."},
+    {match:/^bathroom cleaning$/,url:"https://images.pexels.com/photos/9462650/pexels-photo-9462650.jpeg?auto=compress&cs=tinysrgb&w=900",alt:"Cleaner scrubbing bathroom tiles and a bathtub."},
+    {match:/^kitchen deep cleaning$/,url:"https://images.pexels.com/photos/9462303/pexels-photo-9462303.jpeg?auto=compress&cs=tinysrgb&w=900",alt:"Cleaner wiping the inside of a kitchen oven."}
+  ];
+  const found=images.find(item=>item.match.test(name));
+  return found || {
+    url:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=85",
+    alt:`${serviceName} professional cleaning service`
+  };
+}
+
+function getZerqiloServiceOptions(data) {
+  if (data.name === "Sofa Cleaning") {
+    return [
+      { name: "Regular Sofa", description: "Professional cleaning for regular sofa seats.", price: 130, unit: "per seat" },
+      { name: "Poppy", description: "Deep cleaning for Poppy sofa seats.", price: 75, unit: "per seat" },
+      { name: "Lounger", description: "Cleaning for 3-seater lounger.", price: 300, unit: "per 3-seater" },
+      { name: "Cumbed Sofa", description: "Professional cleaning for Cumbed sofa.", price: 150, unit: "per seat" },
+      { name: "Official Chair", description: "Professional cleaning for official chair.", price: 200, unit: "per chair" },
+      { name: "Dining Chair", description: "Professional cleaning for dining chair.", price: 75, unit: "per chair" },
+      { name: "Back Bed", description: "Cleaning for back bed.", price: 300, unit: "per head" },
+      { name: "Up to 5 Cushions", description: "Cleaning of up to 5 cushions.", price: 150, unit: "per set" }
+    ];
+  }
+
+  if (data.name === "Mattress Cleaning") {
+    return [
+      { name: "Single Mattress", description: "Professional cleaning for single mattress.", price: 250, unit: "per mattress" },
+      { name: "Double Mattress", description: "Professional cleaning for double mattress.", price: 500, unit: "per mattress" },
+      { name: "King Size Mattress", description: "Professional cleaning for king size mattress.", price: 700, unit: "per mattress" }
+    ];
+  }
+
+  if (data.name === "Carpet Cleaning") {
+    return [
+      { name: "Extra Small", description: "Up to 25 sq.ft.", price: 399, unit: "per carpet" },
+      { name: "Small", description: "26–50 sq.ft.", price: 559, unit: "per carpet" },
+      { name: "Medium", description: "51–100 sq.ft.", price: 799, unit: "per carpet" },
+      { name: "Large", description: "101–150 sq.ft.", price: 949, unit: "per carpet" },
+      { name: "Extra Large", description: "151–200 sq.ft.", price: 1199, unit: "per carpet" }
+    ];
+  }
+
+  return [{
+    name: data.name,
+    description: data.description || "Professional cleaning service.",
+    price: Number(data.price) || 0,
+    unit: data.unit || "per service"
+  }];
+}
+
+async function loadZerqiloServices() {
+  const list = document.getElementById("zerqilo-services-list");
+
+  if (!list) return;
+
+  const { data, error } = await supabaseClient
+    .from("services")
+    .select("id,name,description,price,active,unit,duration_minutes")
+    .eq("active", true)
+    .order("sort_order", { ascending: true });
+
+  if (error) {
+    console.error("ZERQILO services error:", error);
+    list.innerHTML = "<p>Services load होत नाहीत.</p>";
+    return;
+  }
+
+  if (!Array.isArray(data)) {
+    list.innerHTML = "<p>Services load होत नाहीत.</p>";
+    return;
+  }
+
+  list.innerHTML = data.map(service => {
+    const serviceImage = getZerqiloServiceImage(service.name);
+    const serviceOptions = getZerqiloServiceOptions(service);
+    const hasListedOptions = [
+      "Sofa Cleaning",
+      "Mattress Cleaning",
+      "Carpet Cleaning"
+    ].includes(service.name);
+    const serviceDescription = service.description ||
+      "Contact us for details about this service.";
+    const includedContent = hasListedOptions
+      ? `
+        <p>Available booking options (select separately):</p>
+        <ul>
+          ${serviceOptions.map(option => `
+            <li><strong>${option.name}:</strong> ${option.description}</li>
+          `).join("")}
+        </ul>
+      `
+      : `<p>Please contact us to confirm the cleaning tasks included with this service.</p>`;
+
+    return `
+      <article class="service-card">
+        <img class="service-photo" loading="lazy" alt="${serviceImage.alt}" src="${serviceImage.url}">
+        <div class="service-card-body">
+          <h3>${service.name}</h3>
+          <p class="service-description">${serviceDescription}</p>
+          <div class="service-included">
+            <h4>What's Included</h4>
+            ${includedContent}
+          </div>
+          <div class="service-pricing">
+            ${service.price ? `<strong>₹${service.price}</strong>` : ""}
+            ${service.unit ? `<small>${service.unit}</small>` : ""}
+          </div>
+          <button type="button" onclick="startBooking('${service.id}')">Book Now</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+async function zerqiloCheckLoginAndLoadServices() {
+  const list = document.getElementById("zerqilo-services-list");
+  if (!list) return;
+
+  await loadZerqiloServices();
+}
+
+zerqiloCheckLoginAndLoadServices();
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" || event === "SIGNED_OUT" ||
+      event === "INITIAL_SESSION" || event === "TOKEN_REFRESHED") {
+    setTimeout(() => {
+      zerqiloCheckLoginAndLoadServices();
+    }, 0);
+  }
+});
+ function toggleZerqiloServices() {
+  loadZerqiloServices();
+
+  document.getElementById("services").scrollIntoView({
+    behavior: "smooth"
+  });
+ }
+async function startBooking(serviceId) {
+  const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  if (authError || !user) {
+    zerqiloShowAuth("login");
+    document.getElementById("zerqiloAuthMessage").textContent =
+      "Please login before booking.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("services")
+    .select("id,name,description,price,unit,duration_minutes")
+    .eq("id", serviceId)
+    .single();
+
+  if (error) {
+    console.error("Booking service error:", error);
+    alert("Unable to load service.");
+    return;
+  }
+
+  const options = getZerqiloServiceOptions(data);
+
+  const quantities = options.map(() => 0);
+
+  const box = document.createElement("div");
+
+  box.id = "zerqilo-service-options";
+
+  box.style.cssText = `
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    z-index:9999;
+    overflow-y:auto;
+    padding:30px 15px;
+  `;
+
+  box.innerHTML = `
+    <div style="
+      max-width:650px;
+      margin:auto;
+      background:#fff;
+      border-radius:18px;
+      padding:24px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.25);
+    ">
+
+      <h2 style="margin-top:0;">${data.name}</h2>
+
+      <p style="color:#666;">
+        ${data.description || ""}
+      </p>
+
+      <div id="zerqilo-option-list"></div>
+
+      <hr style="margin:20px 0;">
+
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        font-size:20px;
+        font-weight:bold;
+      ">
+        <span>Total</span>
+        <span id="zerqilo-option-total">₹0</span>
+      </div>
+
+      <button
+        id="zerqilo-add-selected"
+        type="button"
+        style="
+          width:100%;
+          margin-top:20px;
+          padding:14px;
+          border:0;
+          border-radius:10px;
+          background:#111;
+          color:white;
+          font-size:16px;
+          font-weight:bold;
+          cursor:pointer;
+        "
+      >
+        Add to Cart
+      </button>
+
+      <button
+        id="zerqilo-cancel-options"
+        type="button"
+        style="
+          width:100%;
+          margin-top:10px;
+          padding:12px;
+          border:1px solid #ddd;
+          border-radius:10px;
+          background:white;
+          font-size:15px;
+          cursor:pointer;
+        "
+      >
+        Cancel
+      </button>
+
+    </div>
+  `;
+
+  document.body.appendChild(box);
+
+  const optionList = document.getElementById("zerqilo-option-list");
+  const totalBox = document.getElementById("zerqilo-option-total");
+
+  function renderOptions() {
+
+    optionList.innerHTML = options.map((option, index) => `
+      <div style="
+        border:1px solid #e5e5e5;
+        border-radius:12px;
+        padding:15px;
+        margin-bottom:12px;
+      ">
+
+        <div style="
+          display:flex;
+          justify-content:space-between;
+          gap:10px;
+        ">
+
+          <div>
+            <strong>${option.name}</strong>
+
+            <div style="
+              color:#666;
+              font-size:13px;
+              margin-top:5px;
+            ">
+              ${option.description}
+            </div>
+
+            <div style="
+              margin-top:8px;
+              font-weight:bold;
+            ">
+              ₹${option.price}
+              <span style="
+                font-size:12px;
+                color:#777;
+                font-weight:normal;
+              ">
+                ${option.unit}
+              </span>
+            </div>
+          </div>
+
+          <div style="
+            display:flex;
+            align-items:center;
+            gap:12px;
+          ">
+
+            <button
+              type="button"
+              data-minus="${index}"
+              style="
+                width:32px;
+                height:32px;
+                border:1px solid #ccc;
+                border-radius:8px;
+                background:white;
+                font-size:20px;
+              "
+            >−</button>
+
+            <strong>${quantities[index]}</strong>
+
+            <button
+              type="button"
+              data-plus="${index}"
+              style="
+                width:32px;
+                height:32px;
+                border:1px solid #ccc;
+                border-radius:8px;
+                background:white;
+                font-size:20px;
+              "
+            >+</button>
+
+          </div>
+
+        </div>
+
+      </div>
+    `).join("");
+
+    optionList.querySelectorAll("[data-plus]").forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        const index = Number(button.dataset.plus);
+
+        quantities[index]++;
+
+        renderOptions();
+        updateTotal();
+      });
+
+    });
+
+    optionList.querySelectorAll("[data-minus]").forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        const index = Number(button.dataset.minus);
+
+        if (quantities[index] > 0) {
+          quantities[index]--;
+        }
+
+        renderOptions();
+        updateTotal();
+      });
+
+    });
+  }
+
+  function updateTotal() {
+
+    let total = 0;
+
+    options.forEach((option, index) => {
+      total += option.price * quantities[index];
+    });
+
+    totalBox.textContent = "₹" + total;
+  }
+
+  renderOptions();
+  updateTotal();
+
+  document
+    .getElementById("zerqilo-cancel-options")
+    .addEventListener("click", () => {
+      box.remove();
+    });
+
+  document
+    .getElementById("zerqilo-add-selected")
+    .addEventListener("click", async () => {
+
+      const selected = [];
+
+      options.forEach((option, index) => {
+
+        if (quantities[index] > 0) {
+
+          selected.push({
+            name: option.name,
+            description: option.description,
+            quantity: quantities[index],
+            price: option.price,
+            total: option.price * quantities[index],
+            unit: option.unit
+          });
+
+        }
+      });
+
+      if (selected.length === 0) {
+        alert("Please select at least one option.");
+        return;
+      }
+selected.forEach(item => {
+
+        zerqiloCart.push({
+          ...data,
+          quantity: item.quantity,
+          unitPrice: item.price,
+          price: item.total,
+          details:
+            item.name + " - " +
+            item.description + " - " +
+            item.quantity + " x ₹" +
+            item.price + " " +
+            item.unit
+        });
+
+      });
+
+      box.remove();
+      showBookingCart();
+
+    });
+
+}
+  
+   let zerqiloCart = [];
+
+
+ 
+function showBookingCart() {
+
+  const oldCart = document.getElementById("zerqilo-booking-cart");
+  if (oldCart) oldCart.remove();
+
+  if (zerqiloCart.length === 0) {
+    alert("Your cart is empty.");
+    return;
+  }
+
+  let total = 0;
+
+  zerqiloCart.forEach(item => {
+    total += Number(item.price) || 0;
+  });
+
+  const cartHTML = `
+    <div id="zerqilo-booking-cart" style="
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.55);
+      z-index:10000;
+      overflow-y:auto;
+      padding:25px 15px;
+    ">
+
+      <div style="
+        max-width:700px;
+        margin:auto;
+        background:white;
+        border-radius:18px;
+        padding:24px;
+        box-shadow:0 10px 40px rgba(0,0,0,0.25);
+      ">
+
+        <div style="
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          margin-bottom:20px;
+        ">
+
+          <h2 style="margin:0;">
+            Your Cart
+          </h2>
+
+          <button
+            type="button"
+            onclick="document.getElementById('zerqilo-booking-cart').remove()"
+            style="
+              border:0;
+              background:#f3f3f3;
+              width:36px;
+              height:36px;
+              border-radius:50%;
+              font-size:20px;
+              cursor:pointer;
+            "
+          >
+            ×
+          </button>
+
+        </div>
+
+        ${zerqiloCart.map((item, index) => `
+
+          <div style="
+            border:1px solid #e5e5e5;
+            border-radius:14px;
+            padding:16px;
+            margin-bottom:12px;
+          ">
+
+            <div style="
+              display:flex;
+              justify-content:space-between;
+              gap:15px;
+            ">
+
+              <div style="flex:1;">
+
+                <div style="
+                  font-size:17px;
+                  font-weight:bold;
+                  margin-bottom:6px;
+                ">
+                  ${item.name}
+                </div>
+
+                <div style="
+                  color:#666;
+                  font-size:14px;
+                  line-height:1.5;
+                ">
+                  ${item.details || item.description || ""}
+                </div>
+
+                <div style="
+                  margin-top:8px;
+                  font-size:14px;
+                  color:#555;
+                ">
+                  Quantity: ${item.quantity}
+                </div>
+
+              </div>
+
+              <div style="
+                text-align:right;
+                white-space:nowrap;
+              ">
+
+                <div style="
+                  font-size:18px;
+                  font-weight:bold;
+                ">
+                  ₹${item.price}
+                </div>
+
+                <button
+                  type="button"
+                  onclick="removeFromCart(${index})"
+                  style="
+                    margin-top:10px;
+                    border:0;
+                    background:none;
+                    color:#d00;
+                    cursor:pointer;
+                    font-size:13px;
+                  "
+                >
+                  Remove
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        `).join("")}
+
+        <div style="
+          border-top:1px solid #ddd;
+          margin-top:20px;
+          padding-top:18px;
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          font-size:21px;
+          font-weight:bold;
+        ">
+
+          <span>Total</span>
+
+          <span>
+            ₹${total}
+          </span>
+
+        </div>
+
+        <button
+          type="button"
+          onclick="
+            document.getElementById('zerqilo-booking-cart').remove();
+            toggleZerqiloServices();
+          "
+          style="
+            width:100%;
+            margin-top:10px;
+            padding:12px;
+            border:1px solid #ddd;
+            border-radius:10px;
+            background:white;
+            color:#111;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+          "
+        >
+          + Add More Services
+        </button>
+
+        <button
+          type="button"
+          onclick="proceedToBooking()"
+          style="
+            width:100%;
+            margin-top:20px;
+            padding:15px;
+            border:0;
+            border-radius:10px;
+            background:#111;
+            color:white;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+          "
+        >
+          Continue to Booking
+        </button>
+
+      </div>
+
+    </div>
+  `;
+
+  document.body.insertAdjacentHTML("beforeend", cartHTML);
+}
+
+
+function removeFromCart(index) {
+
+  zerqiloCart.splice(index, 1);
+
+  if (zerqiloCart.length === 0) {
+
+    const cart = document.getElementById("zerqilo-booking-cart");
+
+    if (cart) cart.remove();
+
+    alert("Your cart is empty.");
+    return;
+  }
+
+  showBookingCart();
+}
+
+
+function proceedToBooking() {
+
+  const oldBox = document.getElementById("zerqilo-booking-details");
+  if (oldBox) oldBox.remove();
+
+  const box = document.createElement("div");
+
+  box.id = "zerqilo-booking-details";
+
+  box.style.cssText = `
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    z-index:11000;
+    overflow-y:auto;
+    padding:25px 15px;
+  `;
+
+  box.innerHTML = `
+    <div style="
+      max-width:650px;
+      margin:auto;
+      background:white;
+      border-radius:18px;
+      padding:24px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.25);
+    ">
+
+      <h2 style="margin-top:0;">
+        Booking Details
+      </h2>
+
+      <p style="color:#666;">
+        Select your preferred date, time and service address.
+      </p>
+
+      <label style="font-weight:bold;">
+        Date
+      </label>
+
+      <input
+        id="zerqilo-booking-date"
+        type="date"
+        style="
+          width:100%;
+          padding:13px;
+          margin-top:7px;
+          margin-bottom:18px;
+          border:1px solid #ddd;
+          border-radius:10px;
+          box-sizing:border-box;
+        "
+      >
+
+      <label style="font-weight:bold;">
+        Time
+      </label>
+
+      <select
+        id="zerqilo-booking-time"
+        style="
+          width:100%;
+          padding:13px;
+          margin-top:7px;
+          margin-bottom:18px;
+          border:1px solid #ddd;
+          border-radius:10px;
+          box-sizing:border-box;
+          background:white;
+        "
+      >
+
+        <option value="">
+          Select Time
+        </option>
+
+        <option>08:00 AM - 10:00 AM</option>
+        <option>10:00 AM - 12:00 PM</option>
+        <option>12:00 PM - 02:00 PM</option>
+        <option>02:00 PM - 04:00 PM</option>
+        <option>04:00 PM - 06:00 PM</option>
+        <option>06:00 PM - 08:00 PM</option>
+
+      </select>
+
+      <label style="font-weight:bold;">
+        Service Address
+      </label>
+
+      <textarea
+        id="zerqilo-booking-address"
+        placeholder="Enter complete service address"
+        rows="4"
+        style="
+          width:100%;
+          padding:13px;
+          margin-top:7px;
+          margin-bottom:18px;
+          border:1px solid #ddd;
+          border-radius:10px;
+          box-sizing:border-box;
+          resize:vertical;
+        "
+      ></textarea>
+     </textarea>
+
+      <div style="
+        margin-top:6px;
+        margin-bottom:20px;
+        padding:16px;
+        border:1px solid #e5e7eb;
+        border-radius:12px;
+        background:#f8fafc;
+      ">
+
+        <div style="
+          font-size:17px;
+          font-weight:bold;
+          margin-bottom:14px;
+        ">
+          Payment Method
+        </div>
+
+        <label style="
+          display:flex;
+          align-items:flex-start;
+          gap:10px;
+          padding:12px;
+          border:1px solid #111;
+          border-radius:10px;
+          background:white;
+          cursor:pointer;
+        ">
+          <input
+            type="radio"
+            name="zerqilo-payment-method"
+            value="pay_now"
+            checked
+            style="margin-top:4px;"
+          >
+
+          <span>
+            <strong>Pay Now</strong>
+            <span style="
+              display:block;
+              margin-top:4px;
+              color:#666;
+              font-size:14px;
+            ">
+              Pay securely online
+            </span>
+          </span>
+        </label>
+
+        <label style="
+          display:flex;
+          align-items:flex-start;
+          gap:10px;
+          margin-top:10px;
+          padding:12px;
+          border:1px solid #ddd;
+          border-radius:10px;
+          background:white;
+          cursor:pointer;
+        ">
+          <input
+            type="radio"
+            name="zerqilo-payment-method"
+            value="pay_after_service"
+            style="margin-top:4px;"
+          >
+
+          <span>
+            <strong>Pay After Service</strong>
+            <span style="
+              display:block;
+              margin-top:4px;
+              color:#666;
+              font-size:14px;
+            ">
+              Pay after your service is completed
+            </span>
+          </span>
+        </label>
+
+      </div> 
+
+      <button
+        type="button"
+        id="zerqilo-save-address"
+        style="
+          width:100%;
+          padding:15px;
+          border:0;
+          border-radius:10px;
+          background:#111;
+          color:white;
+          font-size:16px;
+          font-weight:bold;
+          cursor:pointer;
+        "
+      >
+        Continue
+      </button>
+
+      <button
+        type="button"
+        id="zerqilo-close-booking"
+        style="
+          width:100%;
+          margin-top:10px;
+          padding:12px;
+          border:1px solid #ddd;
+          border-radius:10px;
+          background:white;
+          font-size:15px;
+          cursor:pointer;
+        "
+      >
+        Cancel
+      </button>
+
+    </div>
+  `;
+
+  document.body.appendChild(box);
+
+  document
+    .getElementById("zerqilo-close-booking")
+    .addEventListener("click", () => {
+      box.remove();
+    });
+
+  const saveAddressButton =
+    document.getElementById("zerqilo-save-address");
+  let submissionInProgress = false;
+
+  saveAddressButton.addEventListener("click", async () => {
+      if (submissionInProgress) return;
+
+      const date =
+        document.getElementById("zerqilo-booking-date").value;
+
+      const time =
+        document.getElementById("zerqilo-booking-time").value;
+
+      const address =
+        document.getElementById("zerqilo-booking-address").value.trim();
+
+      if (!date) {
+        alert("Please select a date.");
+        return;
+      }
+
+      if (!time) {
+        alert("Please select a time.");
+        return;
+      }
+
+      if (!address) {
+        alert("Please enter your service address.");
+        return;
+      }
+      
+            const paymentMethod =
+        document.querySelector(
+          'input[name="zerqilo-payment-method"]:checked'
+        )?.value;
+
+      if (!paymentMethod) {
+        alert("Please select a payment method.");
+        return;
+      }
+      submissionInProgress = true;
+      saveAddressButton.disabled = true;
+
+      try {
+const totalAmount = zerqiloCart.reduce(
+        (sum, item) => sum + Number(item.price || 0),
+        0
+      );
+
+      const { data: { user } } = await supabaseClient.auth.getUser();
+
+      if (!user) {
+        alert("Please login before booking.");
+        return;
+      }
+
+      const { data: customer, error: customerError } =
+        await supabaseClient
+          .from("customers")
+          .select("id")
+          .eq("auth_user_id", user.id)
+          .single();
+
+      if (customerError || !customer) {
+        console.error(customerError);
+        alert("Customer profile not found.");
+        return;
+      }
+
+      const firstServiceId = zerqiloCart[0]?.id;
+
+      const { data: booking, error: bookingError } =
+        await supabaseClient
+          .from("bookings")
+          .insert({
+            customer_id: customer.id,
+            service_id: firstServiceId,
+            booking_date: date,
+            booking_time: time,
+            address: address,
+            total_amount: totalAmount,
+            status: "pending"
+          })
+          .select()
+          .single();
+
+      if (bookingError) {
+        console.error("Booking creation error:", bookingError);
+        alert("Booking could not be created.");
+        return;
+      }
+
+      console.log("ZERQILO booking created:", booking);
+         const { error: historyError } = await supabaseClient
+        .from("booking_status_history")
+        .insert({
+          booking_id: booking.id,
+          status: "pending"
+        });
+
+      if (historyError) {
+        console.error("Booking status history error:", historyError);
+      }
+      const bookingItems = zerqiloCart.map(item => ({
+        booking_id: booking.id,
+        service_id: item.id,
+        item_name: item.name,
+        variant: item.variant || "",
+        quantity: Number(item.quantity || 1),
+        unit_price: Number(item.unitPrice || 0),
+        line_total: Number(item.price || 0),
+        details: item.description
+          ? `${item.details || ""}\nService description: ${item.description}`
+          : item.details || ""
+      }));
+
+      const { error: itemsError } =
+        await supabaseClient
+          .from("booking_items")
+          .insert(bookingItems);
+
+      if (itemsError) {
+        console.error("Booking items error:", itemsError);
+        alert("Booking created, but booking items could not be saved.");
+        return;
+      }
+
+      console.log("ZERQILO booking items saved:", bookingItems); 
+      const { error: paymentError } = await supabaseClient
+  .from("payements")
+  .insert({
+    booking_id: booking.id,
+    customer_id: customer.id,
+    amount: totalAmount,
+    payement_method: paymentMethod,
+    payement_status: "pending"
+  });
+
+if (paymentError) {
+  console.error("Payment record error:", paymentError);
+  alert("Booking created, but payment record could not be saved.");
+  return;
+}
+alert(
+  "Booking Confirmed Successfully!\n\nYour ZERQILO booking has been created."
+);
+
+box.remove();
+zerqiloCart = [];
+      } finally {
+        submissionInProgress = false;
+        saveAddressButton.disabled = false;
+      }
+    });
+
+}
+async function zerqiloShowMyBookings() {
+  const bookingsBox = document.getElementById("zerqilo-my-bookings");
+
+  if (!bookingsBox) {
+    console.error("ZERQILO My Bookings section not found.");
+    return;
+  }
+
+  bookingsBox.style.display = "block";
+
+  window.scrollTo({
+    top: bookingsBox.offsetTop,
+    behavior: "smooth"
+  });
+
+  const list = document.getElementById("zerqilo-bookings-list");
+
+  if (!list) {
+    console.error("ZERQILO bookings list not found.");
+    return;
+  }
+
+  list.innerHTML = "<p style='color:#666;'>Loading your bookings...</p>";
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    list.innerHTML = "<p>Please login to view your bookings.</p>";
+    return;
+  }
+
+  const { data: customer, error: customerError } =
+    await supabaseClient
+      .from("customers")
+      .select("id")
+      .eq("auth_user_id", user.id)
+      .single();
+
+  if (customerError || !customer) {
+    console.error("Customer fetch error:", customerError);
+    list.innerHTML = "<p>Customer profile not found.</p>";
+    return;
+  }
+
+  const { data: bookings, error: bookingsError } =
+    await supabaseClient
+      .from("bookings")
+      .select("*")
+      .eq("customer_id", customer.id)
+      .order("created_at", { ascending: false });
+
+  if (bookingsError) {
+    console.error("Bookings fetch error:", bookingsError);
+    list.innerHTML = "<p>Unable to load your bookings.</p>";
+    return;
+  }
+
+  console.log("ZERQILO My Bookings:", bookings);
+const bookingIds = bookings.map(booking => booking.id);
+
+const { data: bookingItems, error: bookingItemsError } =
+  await supabaseClient
+    .from("booking_items")
+    .select("*")
+    .in("booking_id", bookingIds);
+
+if (bookingItemsError) {
+  console.error("Booking items fetch error:", bookingItemsError);
+}
+
+console.log("ZERQILO My Booking Items:", bookingItems);
+ console.log(
+  "ZERQILO Booking 34 Items:",
+  (bookingItems || []).filter(item => Number(item.booking_id) === 34)
+); 
+  if (!bookings || bookings.length === 0) {
+    list.innerHTML = "<p style='color:#666;'>You have no bookings yet.</p>";
+    return;
+  }
+
+  
+list.innerHTML = bookings.map(booking => {
+
+  const itemsForBooking = (bookingItems || []).filter(
+    item => Number(item.booking_id) === Number(booking.id)
+  );
+
+  const groupedServices = {};
+
+  itemsForBooking.forEach(item => {
+
+    const serviceName = item.item_name || "Service";
+
+    if (!groupedServices[serviceName]) {
+      groupedServices[serviceName] = [];
+    }
+
+    groupedServices[serviceName].push(item);
+  });
+
+  const servicesHTML = Object.entries(groupedServices)
+    .map(([serviceName, items]) => {
+
+      return `
+        <div style="
+          margin-top:18px;
+          padding:14px;
+          background:#f8fafc;
+          border-radius:10px;
+        ">
+
+          <strong>${serviceName}</strong>
+
+          <div style="margin-top:10px;">
+
+            ${items.map(item => {
+
+              const serviceDetails = item.details || "";
+
+              const optionName =
+                serviceDetails.split(" - ")[0] ||
+                item.variant ||
+                serviceName;
+
+              return `
+                <div style="
+                  display:flex;
+                  justify-content:space-between;
+                  align-items:center;
+                  padding:7px 0;
+                  border-bottom:1px solid #e5e7eb;
+                ">
+
+                  <span>
+                    ${optionName}
+                  </span>
+
+                  <strong>
+                    ${item.quantity || 0}
+                  </strong>
+
+                </div>
+              `;
+
+            }).join("")}
+
+          </div>
+
+        </div>
+      `;
+
+    }).join("");
+
+  return `
+    <div
+      data-booking-status="${booking.status || ""}"
+      style="
+        border:1px solid #e5e5e5;
+        border-radius:12px;
+        padding:18px;
+        margin-bottom:15px;
+        background:#fff;
+      "
+    >
+
+      <strong>Booking #${booking.id}</strong>
+
+      <div style="margin-top:14px;">
+        <strong>Date:</strong>
+        ${booking.booking_date || "-"}
+      </div>
+
+      <div style="margin-top:6px;">
+        <strong>Time:</strong>
+        ${booking.booking_time || "-"}
+      </div>
+
+      <div style="margin-top:6px;">
+        <strong>Address:</strong>
+        ${booking.address || "-"}
+      </div>
+
+      <div style="margin-top:18px;">
+        <strong>Services</strong>
+      </div>
+
+      ${
+        servicesHTML ||
+        `<div style="margin-top:8px; color:#666;">
+          No service details found.
+        </div>`
+      }
+
+      <div style="
+        margin-top:20px;
+        padding-top:15px;
+        border-top:1px solid #e5e5e5;
+        font-size:18px;
+      ">
+        <strong>Total:</strong>
+        ₹${booking.total_amount || 0}
+      </div>
+
+      <div style="margin-top:8px;">
+        <strong>Status:</strong>
+        ${booking.status || "-"}
+        <div style="margin-top:12px;">
+  <button
+    type="button"
+    onclick="zerqiloViewBookingDetails('${booking.id}')"
+    style="
+      width:100%;
+      padding:10px 14px;
+      border:none;
+      border-radius:8px;
+      background:#111827;
+      color:#fff;
+      font-weight:600;
+      cursor:pointer;
+    "
+  >
+    View Details
+  </button>
+</div>
+      </div>
+
+    </div>
+  `;
+
+}).join("");
+  document.querySelectorAll(".zerqilo-booking-tab").forEach(tab => {
+    tab.onclick = () => {
+      const selectedStatus = tab.dataset.status;
+
+      document.querySelectorAll(".zerqilo-booking-tab").forEach(button => {
+        button.classList.remove("active");
+      });
+
+      tab.classList.add("active");
+
+      document.querySelectorAll("#zerqilo-bookings-list > div").forEach(card => {
+        const bookingStatus = card.dataset.bookingStatus;
+
+        card.style.display =
+          selectedStatus === "all" || bookingStatus === selectedStatus
+            ? ""
+            : "none";
+      });
+    };
+  });  
+
+}
+
+async function zerqiloViewBookingDetails(bookingId) {
+
+  const oldBox = document.getElementById("zerqilo-booking-details-view");
+
+  if (oldBox) {
+    oldBox.remove();
+  }
+
+  const { data: booking, error: bookingError } =
+    await supabaseClient
+      .from("bookings")
+      .select("*")
+      .eq("id", bookingId)
+      .single();
+
+  if (bookingError || !booking) {
+    console.error("Booking details error:", bookingError);
+    alert("Booking details could not be loaded.");
+    return;
+  }
+
+  const { data: items, error: itemsError } =
+    await supabaseClient
+      .from("booking_items")
+      .select("*")
+      .eq("booking_id", bookingId);
+
+  if (itemsError) {
+    console.error("Booking items error:", itemsError);
+  }
+
+  const servicesHTML = (items || []).map(item => {
+    const itemDetails = item.details || "";
+    const serviceDescriptionMarker = "\nService description: ";
+    const serviceDescriptionIndex =
+      itemDetails.indexOf(serviceDescriptionMarker);
+    const optionDetails = serviceDescriptionIndex >= 0
+      ? itemDetails.slice(0, serviceDescriptionIndex)
+      : itemDetails;
+    const serviceDescription = serviceDescriptionIndex >= 0
+      ? itemDetails.slice(
+          serviceDescriptionIndex + serviceDescriptionMarker.length
+        )
+      : optionDetails.split(" - ")[1] || "";
+
+    const optionName =
+      optionDetails.split(" - ")[0] ||
+      item.variant ||
+      item.item_name ||
+      "Service";
+    const quantity = Number(item.quantity) || 0;
+    const unitPrice = Number(item.unit_price) || 0;
+    const lineTotal = Number(item.line_total) || 0;
+
+    return `
+      <div style="
+        padding:10px 0;
+        border-bottom:1px solid #e5e7eb;
+      ">
+        <strong>${item.item_name || "Service"}</strong>
+        <div style="margin-top:4px;color:#666;">
+          ${serviceDescription}
+        </div>
+        <div style="margin-top:4px;color:#666;">
+            ${optionName}
+        </div>
+        <div style="margin-top:8px;">
+          ${quantity} × ₹${unitPrice} = ₹${lineTotal}
+        </div>
+      </div>
+    `;
+
+  }).join("");
+
+  const box = document.createElement("div");
+
+  box.id = "zerqilo-booking-details-view";
+
+  box.style.cssText = `
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    z-index:12000;
+    overflow-y:auto;
+    padding:25px 15px;
+  `;
+
+  box.innerHTML = `
+    <div style="
+      max-width:650px;
+      margin:auto;
+      background:#fff;
+      border-radius:18px;
+      padding:24px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.25);
+    ">
+
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+      ">
+        <h2 style="margin:0;">
+          Booking Details
+        </h2>
+
+        <button
+          type="button"
+          id="zerqilo-close-booking-details"
+          style="
+            border:0;
+            background:transparent;
+            font-size:24px;
+            cursor:pointer;
+          "
+        >
+          ×
+        </button>
+      </div>
+
+      <div style="
+        margin-top:20px;
+        padding:15px;
+        background:#f8fafc;
+        border-radius:10px;
+      ">
+
+        <div>
+          <strong>Booking ID:</strong>
+          #${booking.id}
+        </div>
+
+        <div style="margin-top:10px;">
+          <strong>Date:</strong>
+          ${booking.booking_date || "-"}
+        </div>
+
+        <div style="margin-top:10px;">
+          <strong>Time:</strong>
+          ${booking.booking_time || "-"}
+        </div>
+
+        <div style="margin-top:10px;">
+          <strong>Address:</strong>
+          ${booking.address || "-"}
+        </div>
+
+      </div>
+
+      <h3 style="margin-top:24px;">
+        Services
+      </h3>
+
+      <div>
+        ${
+          servicesHTML ||
+          `<div style="color:#666;">
+            No service details found.
+          </div>`
+        }
+      </div>
+
+      <div style="
+        margin-top:22px;
+        padding-top:15px;
+        border-top:1px solid #e5e5e5;
+        font-size:20px;
+      ">
+        <strong>Total booking amount:</strong>
+        ₹${booking.total_amount || 0}
+      </div>
+
+      <div style="
+        margin-top:12px;
+        padding:10px 14px;
+        background:#f1f5f9;
+        border-radius:8px;
+      ">
+        <strong>Status:</strong>
+        ${booking.status || "-"}
+      </div>
+      <button
+        type="button"
+  onclick="zerqiloCancelBooking('${booking.id}')"
+  style="
+    width:100%;
+    margin-top:12px;
+    padding:13px;
+    border:0;
+    border-radius:10px;
+    background:#dc2626;
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+  "
+>
+  Cancel Booking
+</button>
+      <button
+        type="button"
+        id="zerqilo-pay-now-button"
+        onclick="zerqiloPayNow('${booking.id}')"
+        style="
+          width:100%;
+          margin-top:12px;
+          padding:13px;
+          border:0;
+          border-radius:10px;
+          background:#16a34a;
+          color:#fff;
+          font-size:16px;
+          font-weight:600;
+          cursor:pointer;
+        "
+      >
+        Pay Now
+      </button>
+      <button
+        type="button"
+        id="zerqilo-close-booking-details-bottom"
+        style="
+          width:100%;
+          margin-top:22px;
+          padding:13px;
+          border:0;
+          border-radius:10px;
+          background:#111827;
+          color:#fff;
+          font-size:16px;
+          font-weight:600;
+          cursor:pointer;
+        "
+      >
+        Close
+      </button>
+ 
+
+    </div>
+  `;
+
+  document.body.appendChild(box);
+
+  document
+    .getElementById("zerqilo-close-booking-details")
+    .addEventListener("click", () => {
+      box.remove();
+    });
+
+  document
+    .getElementById("zerqilo-close-booking-details-bottom")
+    .addEventListener("click", () => {
+      box.remove();
+    });
+}
+ async function zerqiloCancelBooking(bookingId) {
+
+  const confirmed = confirm(
+    "Are you sure you want to cancel this booking?"
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("bookings")
+    .update({
+      status: "cancelled"
+    })
+    .eq("id", bookingId);
+
+  if (error) {
+    console.error("Booking cancellation error:", error);
+    alert("Booking could not be cancelled.");
+    return;
+  }
+
+   const { error: historyError } = await supabaseClient
+    .from("booking_status_history")
+    .insert({
+      booking_id: bookingId,
+      status: "cancelled"
+    });
+
+  if (historyError) {
+    console.error("Booking cancellation history error:", historyError);
+  }
+   alert("Booking cancelled successfully.");
+
+  const detailsBox =
+    document.getElementById("zerqilo-booking-details-view");
+
+  if (detailsBox) {
+    detailsBox.remove();
+  }
+
+  await zerqiloShowMyBookings();
+} 
+
+</script>
+
+
+
+
+<!-- ZERQILO MY BOOKINGS -->
+<section id="zerqilo-my-bookings" style="display:none; padding:40px 20px; max-width:1100px; margin:auto;">
+
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+    <div>
+      <h2 style="margin:0;">My Bookings</h2>
+      <p style="margin:6px 0 0; color:#666;">
+        View and manage your ZERQILO bookings
+      </p>
+    </div>
+
+      
+  <button
+  id="zerqilo-close-bookings"
+  type="button"
+  onclick="document.getElementById('zerqilo-my-bookings').style.display='none';"
+  style="padding:10px 18px; border:0; border-radius:8px; background:transparent; color:#0b67a6; cursor:pointer; font-size:16px; font-weight:600;"
+>
+  Close
+</button>
+   </div>
+ 
+
+  <div style="display:flex; gap:10px; margin-bottom:25px; flex-wrap:wrap;">
+    <button type="button" class="zerqilo-booking-tab active" data-status="all">
+      All
+    </button>
+
+    <button type="button" class="zerqilo-booking-tab" data-status="pending">
+      Upcoming
+    </button>
+
+    <button type="button" class="zerqilo-booking-tab" data-status="completed">
+      Completed
+    </button>
+
+    <button type="button" class="zerqilo-booking-tab" data-status="cancelled">
+      Cancelled
+    </button>
+  </div>
+
+  <div id="zerqilo-bookings-list">
+    <p style="color:#666;">Loading your bookings...</p>
+  </div>
+
+</section>
+<!-- END ZERQILO MY BOOKINGS -->
+
+
+
+
+<script>
+(() => {
+  const menuButton = document.getElementById("zerqilo-mobile-menu-button");
+  const mobileNav = document.getElementById("zerqilo-mobile-nav");
+
+  if (!menuButton || !mobileNav) return;
+
+  const closeMenu = () => {
+    mobileNav.classList.remove("is-open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+  };
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = mobileNav.classList.toggle("is-open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+  });
+
+  mobileNav.addEventListener("click", event => {
+    if (event.target.closest("a")) closeMenu();
+  });
+})();
+</script>
+
+</body>
+</html>
