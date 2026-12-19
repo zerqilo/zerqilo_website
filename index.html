@@ -366,7 +366,7 @@ footer { padding: 26px 0; background: #071a2a; color: #eef2f1; }
       <nav class="nav" id="zerqilo-mobile-nav">
         <a href="#services" onclick="toggleZerqiloServices(); return false;">Services</a>
         <a href="#why">Why ZERQILO</a>
-        <a href="#booking">Book Now</a>
+        <a href="#services" onclick="toggleZerqiloServices(); return false;">Book Now</a>
         <a href="#contact">Contact</a>
         <a href="#" onclick="zerqiloShowMyBookings(); return false;">My Bookings</a>
       </nav>
@@ -1080,7 +1080,8 @@ async function startBooking(serviceId) {
       <hr style="margin:20px 0;">
 
       <div style="
-        display:flex;
+        display:
+        flex;
         justify-content:space-between;
         align-items:center;
         font-size:20px;
@@ -2493,6 +2494,128 @@ async function zerqiloViewBookingDetails(bookingId) {
   await zerqiloShowMyBookings();
 } 
 
+async function zerqiloShowMyProfile(){
+  const existingBox = document.getElementById("zerqilo-profile-modal");
+  if(existingBox) existingBox.remove();
+
+  const box = document.createElement("div");
+  box.id = "zerqilo-profile-modal";
+  box.style.cssText = "position:fixed;inset:0;z-index:12000;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:20px;background:rgba(10,32,52,.56);";
+  box.innerHTML = `
+    <div role="dialog" aria-modal="true" aria-labelledby="zerqilo-profile-title" style="width:min(100%,520px);max-height:calc(100vh - 40px);overflow-y:auto;padding:24px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);box-shadow:0 22px 60px rgba(7,26,42,.2);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;">
+        <h2 id="zerqilo-profile-title" style="margin:0;color:var(--navy);font-family:Georgia,'Times New Roman',serif;font-weight:500;">My Profile</h2>
+        <button id="zerqilo-close-profile" type="button" aria-label="Close profile" style="padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);cursor:pointer;">Close</button>
+      </div>
+      <p id="zerqilo-profile-message" role="status" aria-live="polite">Loading your profile...</p>
+      <form id="zerqilo-profile-form" hidden>
+        <label for="zerqilo-profile-name" style="display:block;margin-bottom:6px;font-weight:650;">Name</label>
+        <input id="zerqilo-profile-name" type="text" required maxlength="120" style="width:100%;margin-bottom:16px;padding:12px;border:1px solid var(--line);border-radius:5px;">
+        <label for="zerqilo-profile-email" style="display:block;margin-bottom:6px;font-weight:650;">Email</label>
+        <input id="zerqilo-profile-email" type="email" readonly style="width:100%;margin-bottom:18px;padding:12px;border:1px solid var(--line);border-radius:5px;background:#f3f5f3;color:var(--muted);">
+        <button id="zerqilo-save-profile" type="submit" style="width:100%;padding:12px;border:0;border-radius:5px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer;">Save Profile</button>
+      </form>
+    </div>
+  `;
+  document.body.appendChild(box);
+
+  const message = document.getElementById("zerqilo-profile-message");
+  const form = document.getElementById("zerqilo-profile-form");
+  const nameInput = document.getElementById("zerqilo-profile-name");
+  const emailInput = document.getElementById("zerqilo-profile-email");
+  const saveButton = document.getElementById("zerqilo-save-profile");
+  let customer = null;
+  let user = null;
+
+  document.getElementById("zerqilo-close-profile").addEventListener("click",()=>box.remove());
+
+  const {data:authData,error:authError} = await supabaseClient.auth.getUser();
+  user = authData?.user;
+
+  if(authError || !user){
+    if(authError) console.error("Profile authentication error:",authError);
+    message.textContent = authError
+      ? "Unable to verify your login. Please try again."
+      : "Please log in to view your profile.";
+    return;
+  }
+
+  const originalAuthName = user.user_metadata?.full_name || "";
+  const {data:profile,error:profileError} = await supabaseClient
+    .from("customers")
+    .select("id,name,email")
+    .eq("auth_user_id",user.id)
+    .single();
+
+  if(profileError || !profile){
+    console.error("Customer profile load error:",profileError);
+    message.textContent = "Unable to load your customer profile.";
+    return;
+  }
+
+  customer = profile;
+  nameInput.value = profile.name || "";
+  emailInput.value = profile.email || user.email || "";
+  message.textContent = "Update your name below. Email is read-only.";
+  form.hidden = false;
+
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const name = nameInput.value.trim();
+
+    if(!name){
+      message.textContent = "Enter your name before saving.";
+      nameInput.focus();
+      return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+    message.textContent = "Saving your profile...";
+
+    const {error:metadataError} = await supabaseClient.auth.updateUser({
+      data:{full_name:name}
+    });
+
+    if(metadataError){
+      console.error("Customer profile auth update error:",metadataError);
+      message.textContent = "Unable to save your profile. Please try again.";
+      saveButton.disabled = false;
+      saveButton.textContent = "Save Profile";
+      return;
+    }
+
+    const {data:updatedProfile,error:updateError} = await supabaseClient
+      .from("customers")
+      .update({name})
+      .eq("id",customer.id)
+      .eq("auth_user_id",user.id)
+      .select("id,name,email")
+      .single();
+
+    if(updateError || !updatedProfile){
+      console.error("Customer record update error:",updateError);
+      const {error:rollbackError} = await supabaseClient.auth.updateUser({
+        data:{full_name:originalAuthName}
+      });
+      if(rollbackError) console.error("Customer profile auth rollback error:",rollbackError);
+      message.textContent = rollbackError
+        ? "The customer record could not be saved, and the login profile could not be restored. Please contact support."
+        : "Unable to save your profile. Your previous profile was restored.";
+      saveButton.disabled = false;
+      saveButton.textContent = "Save Profile";
+      return;
+    }
+
+    customer = updatedProfile;
+    nameInput.value = updatedProfile.name || "";
+    emailInput.value = updatedProfile.email || user.email || "";
+    message.textContent = "Your profile was saved.";
+    saveButton.disabled = false;
+    saveButton.textContent = "Save Profile";
+  });
+}
+
 </script>
 
 
@@ -2507,6 +2630,13 @@ async function zerqiloViewBookingDetails(bookingId) {
       <p style="margin:6px 0 0; color:#666;">
         View and manage your ZERQILO bookings
       </p>
+      <button
+        type="button"
+        onclick="zerqiloShowMyProfile()"
+        style="margin-top:12px;padding:9px 14px;border:1px solid #d5e6e5;border-radius:5px;background:#fff;color:#217f91;cursor:pointer;font-weight:650;"
+      >
+        My Profile / Edit Profile
+      </button>
     </div>
 
       
