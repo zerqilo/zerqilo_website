@@ -891,7 +891,7 @@ function getZerqiloServiceImage(serviceName){
   };
 }
 
-function getZerqiloServiceOptions(data) {
+function getZerqiloServiceOptions(data, pricingRows) {
   if (data.name === "Sofa Cleaning") {
     return [
       { name: "Regular Sofa", description: "Professional cleaning for regular sofa seats.", price: 130, unit: "per seat" },
@@ -923,6 +923,29 @@ function getZerqiloServiceOptions(data) {
     ];
   }
 
+  const dynamicServiceIds = [4, 5, 6, 7];
+  if (dynamicServiceIds.includes(Number(data.id))) {
+    return (Array.isArray(pricingRows) ? pricingRows : [])
+      .filter(row =>
+        Number(row.Service_id) === Number(data.id) &&
+        row.active === true &&
+        typeof row.Variant === "string" &&
+        row.Variant.trim() !== ""
+      )
+      .map(row => ({
+        name: row.Variant.trim(),
+        description: row.Variant.trim(),
+        price: typeof row.price === "number" && Number.isFinite(row.price) && row.price > 0
+          ? row.price
+          : null,
+        unit: data.unit || "per service",
+        durationMinutes: typeof row.duration_minutes === "number"
+          ? row.duration_minutes
+          : null
+      }))
+      .filter(option => option.price !== null);
+  }
+
   return [{
     name: data.name,
     description: data.description || "Professional cleaning service.",
@@ -948,6 +971,24 @@ async function loadZerqiloServices() {
     return;
   }
 
+  const { data: pricingRows, error: pricingError } = await supabaseClient
+    .from("Service _Pricing")
+    .select("id,Service_id,Variant,price,active,duration_minutes")
+    .eq("active", true)
+    .order("id", { ascending: true });
+
+  if (pricingError) {
+    console.error("ZERQILO service pricing error:", pricingError);
+    list.innerHTML = "<p>Services load होत नाहीत.</p>";
+    return;
+  }
+
+  if (!Array.isArray(pricingRows)) {
+    console.error("ZERQILO service pricing error: Unexpected pricing response.");
+    list.innerHTML = "<p>Services load होत नाहीत.</p>";
+    return;
+  }
+
   if (!Array.isArray(data)) {
     list.innerHTML = "<p>Services load होत नाहीत.</p>";
     return;
@@ -955,24 +996,61 @@ async function loadZerqiloServices() {
 
   list.innerHTML = data.map(service => {
     const serviceImage = getZerqiloServiceImage(service.name);
-    const serviceOptions = getZerqiloServiceOptions(service);
+    const serviceOptions = getZerqiloServiceOptions(service, pricingRows);
     const hasListedOptions = [
       "Sofa Cleaning",
       "Mattress Cleaning",
-      "Carpet Cleaning"
+      "Carpet Cleaning",
+      "Bathroom Cleaning",
+      "Vacant Flat Cleaning",
+      "Kitchen Deep Cleaning",
+      "Occupied Flat Cleaning"
     ].includes(service.name);
+    const dynamicServiceIds = [4, 5, 6, 7];
+    const validDynamicPrices = dynamicServiceIds.includes(Number(service.id))
+      ? pricingRows
+        .filter(row =>
+          Number(row.Service_id) === Number(service.id) &&
+          row.active === true &&
+          typeof row.Variant === "string" &&
+          row.Variant.trim() !== "" &&
+          typeof row.price === "number" &&
+          Number.isFinite(row.price) &&
+          row.price > 0
+        )
+        .map(row => row.price)
+      : [];
+    const lowestDynamicPrice = validDynamicPrices.length > 0
+      ? Math.min(...validDynamicPrices)
+      : null;
+    const cardPrice = dynamicServiceIds.includes(Number(service.id))
+      ? lowestDynamicPrice
+      : (typeof service.price === "number" && Number.isFinite(service.price) && service.price > 0
+        ? service.price
+        : null);
     const serviceDescription = service.description ||
       "Contact us for details about this service.";
-    const includedContent = hasListedOptions
-      ? `
-        <p>Available booking options (select separately):</p>
-        <ul>
-          ${serviceOptions.map(option => `
-            <li><strong>${option.name}:</strong> ${option.description}</li>
-          `).join("")}
-        </ul>
-      `
-      : `<p>Please contact us to confirm the cleaning tasks included with this service.</p>`;
+    const includedContent = dynamicServiceIds.includes(Number(service.id))
+      ? (serviceOptions.length > 0
+        ? `
+          <p>Available booking options (select separately):</p>
+          <ul>
+            ${serviceOptions.map(option => `
+              <li><strong>${option.name}:</strong> ₹${option.price}${option.durationMinutes !== null ? ` - ${option.durationMinutes} minutes` : ""}</li>
+            `).join("")}
+          </ul>
+        `
+        : `<p>Active pricing options are currently unavailable.</p>`)
+      : (hasListedOptions
+        ? `
+          <p>Available booking options (select separately):</p>
+          <ul>
+            ${serviceOptions.map(option => `
+              <li><strong>${option.name}:</strong> ${option.description}</li>
+            `).join("")}
+          </ul>
+        `
+        : `<p>Please contact us to confirm the cleaning tasks included with this service.</p>`);
 
     return `
       <article class="service-card">
@@ -985,8 +1063,8 @@ async function loadZerqiloServices() {
             ${includedContent}
           </div>
           <div class="service-pricing">
-            ${service.price ? `<strong>₹${service.price}</strong>` : ""}
-            ${service.unit ? `<small>${service.unit}</small>` : ""}
+            ${cardPrice !== null ? `<strong>${dynamicServiceIds.includes(Number(service.id)) ? "From " : ""}₹${cardPrice}</strong>` : ""}
+            ${cardPrice !== null && service.unit ? `<small>${service.unit}</small>` : ""}
           </div>
           <button type="button" onclick="startBooking('${service.id}')">Book Now</button>
         </div>
@@ -1042,7 +1120,37 @@ async function startBooking(serviceId) {
     return;
   }
 
-  const options = getZerqiloServiceOptions(data);
+  let pricingRows = [];
+  const dynamicServiceIds = [4, 5, 6, 7];
+  if (dynamicServiceIds.includes(Number(data.id))) {
+    const { data: activePricingRows, error: pricingError } = await supabaseClient
+      .from("Service _Pricing")
+      .select("id,Service_id,Variant,price,active,duration_minutes")
+      .eq("Service_id", data.id)
+      .eq("active", true)
+      .order("id", { ascending: true });
+
+    if (pricingError) {
+      console.error("ZERQILO booking service pricing error:", pricingError);
+      alert("Unable to load service pricing.");
+      return;
+    }
+
+    if (!Array.isArray(activePricingRows)) {
+      console.error("ZERQILO booking service pricing error: Unexpected pricing response.");
+      alert("Unable to load service pricing.");
+      return;
+    }
+
+    pricingRows = activePricingRows;
+  }
+
+  const options = getZerqiloServiceOptions(data, pricingRows);
+
+  if (dynamicServiceIds.includes(Number(data.id)) && options.length === 0) {
+    alert("No active pricing options are available for this service.");
+    return;
+  }
 
   const quantities = options.map(() => 0);
 
@@ -1175,6 +1283,9 @@ async function startBooking(serviceId) {
                 ${option.unit}
               </span>
             </div>
+            ${option.durationMinutes !== null
+              ? `<div style="color:#666;font-size:12px;margin-top:5px;">Duration: ${option.durationMinutes} minutes</div>`
+              : ""}
           </div>
 
           <div style="
@@ -1285,7 +1396,9 @@ async function startBooking(serviceId) {
             quantity: quantities[index],
             price: option.price,
             total: option.price * quantities[index],
-            unit: option.unit
+            unit: option.unit,
+            variant: option.name,
+            durationMinutes: option.durationMinutes
           });
 
         }
@@ -1302,12 +1415,17 @@ selected.forEach(item => {
           quantity: item.quantity,
           unitPrice: item.price,
           price: item.total,
+          variant: item.name,
+          durationMinutes: item.durationMinutes,
           details:
             item.name + " - " +
             item.description + " - " +
             item.quantity + " x ₹" +
             item.price + " " +
-            item.unit
+            item.unit +
+            (item.durationMinutes !== null && item.durationMinutes !== undefined
+              ? " - " + item.durationMinutes + " minutes"
+              : "")
         });
 
       });
