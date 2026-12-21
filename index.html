@@ -247,6 +247,17 @@ footer { padding: 26px 0; background: #071a2a; color: #eef2f1; }
   #zerqilo-bookings-list .zerqilo-status-timeline-entry { grid-template-columns: 1fr; gap: 2px; }
   #zerqilo-bookings-list .zerqilo-status-timeline-time { text-align: left; white-space: normal; }
 }
+#zerqilo-bookings-list .zerqilo-review-section { margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+#zerqilo-bookings-list .zerqilo-review-form { display: grid; gap: 8px; margin-top: 10px; }
+#zerqilo-bookings-list .zerqilo-review-form label { color: var(--ink); font-size: 13px; font-weight: 650; }
+#zerqilo-bookings-list .zerqilo-review-form select,
+#zerqilo-bookings-list .zerqilo-review-form textarea { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--ink); font: inherit; }
+#zerqilo-bookings-list .zerqilo-review-form textarea { resize: vertical; }
+#zerqilo-bookings-list .zerqilo-review-form button { min-height: 40px; padding: 9px 14px; border: 0; border-radius: 5px; background: var(--navy); color: #fff; font-weight: 650; cursor: pointer; }
+#zerqilo-bookings-list .zerqilo-review-form button:disabled { cursor: wait; opacity: .7; }
+#zerqilo-bookings-list .zerqilo-review-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+#zerqilo-bookings-list .zerqilo-review-message,
+#zerqilo-bookings-list .zerqilo-review-notice { color: var(--muted); font-size: 13px; }
 
 #zerqilo-service-options,
 #zerqilo-booking-cart,
@@ -564,6 +575,8 @@ let zerqiloAuthMode = "login";
 let zerqiloVerificationResendInProgress = false;
 let zerqiloAuthSubmissionInProgress = false;
 let zerqiloPasswordUpdateInProgress = false;
+let zerqiloReviewCustomerId = null;
+const zerqiloReviewSubmissionsInProgress = new Set();
 const ZERQILO_AUTH_REDIRECT_URL = "https://zerqilo.github.io/zerqilo_website/";
 
 function zerqiloShowAuth(mode){
@@ -2184,6 +2197,8 @@ async function zerqiloShowMyBookings() {
     return;
   }
 
+  zerqiloReviewCustomerId = customer.id;
+
   const { data: bookings, error: bookingsError } =
     await supabaseClient
       .from("bookings")
@@ -2204,6 +2219,33 @@ async function zerqiloShowMyBookings() {
   }
 
 const bookingIds = bookings.map(booking => booking.id);
+
+let reviews = null;
+let reviewsError = null;
+
+try {
+  const result = await supabaseClient
+    .from("reviews")
+    .select("booking_id,rating,reviews_text,status,admin_reply,created_at")
+    .in("booking_id", bookingIds);
+  reviews = result.data;
+  reviewsError = result.error;
+} catch (error) {
+  reviewsError = error;
+}
+
+const reviewsByBooking = new Map();
+const reviewsLoadFailed = Boolean(reviewsError) || !Array.isArray(reviews);
+
+if (reviewsError) {
+  console.error("Booking reviews fetch error:", reviewsError);
+} else if (!Array.isArray(reviews)) {
+  console.error("Booking reviews fetch error: Unexpected response.");
+} else {
+  reviews.forEach(review => {
+    reviewsByBooking.set(String(review.booking_id), review);
+  });
+}
 
 const { data: statusHistory, error: statusHistoryError } =
   await supabaseClient
@@ -2252,6 +2294,57 @@ console.log("ZERQILO My Booking Items:", bookingItems);
     })[character]);
   
 list.innerHTML = bookings.map(booking => {
+
+  const existingReview = reviewsByBooking.get(String(booking.id));
+  let reviewSectionHTML = "";
+
+  if (booking.status === "completed") {
+    if (reviewsLoadFailed) {
+      reviewSectionHTML = `
+        <div class="zerqilo-review-section" role="status">
+          <strong>Reviews</strong>
+          <div class="zerqilo-review-message">Reviews could not be loaded. Please refresh and try again.</div>
+        </div>
+      `;
+    } else if (existingReview) {
+      reviewSectionHTML = `
+        <div class="zerqilo-review-section">
+          <strong>Your Review</strong>
+          <div style="margin-top:8px;"><strong>Rating:</strong> ${escapeBookingValue(existingReview.rating)} / 5</div>
+          <div class="zerqilo-review-text" style="margin-top:6px;">${escapeBookingValue(existingReview.reviews_text || "")}</div>
+          <div style="margin-top:8px;"><strong>Review status:</strong> ${escapeBookingValue(existingReview.status || "-")}</div>
+          ${existingReview.admin_reply
+            ? `<div style="margin-top:8px;"><strong>ZERQILO reply:</strong><div class="zerqilo-review-text">${escapeBookingValue(existingReview.admin_reply)}</div></div>`
+            : ""}
+        </div>
+      `;
+    } else {
+      reviewSectionHTML = `
+        <div class="zerqilo-review-section">
+          <strong>Rate Your Service</strong>
+          <form
+            class="zerqilo-review-form"
+            id="zerqilo-review-form-${escapeBookingValue(booking.id)}"
+            data-booking-id="${escapeBookingValue(booking.id)}"
+          >
+            <label for="zerqilo-review-rating-${escapeBookingValue(booking.id)}">Rating (1–5)</label>
+            <select id="zerqilo-review-rating-${escapeBookingValue(booking.id)}" name="rating" required>
+              <option value="">Select a rating</option>
+              <option value="5">5 — Excellent</option>
+              <option value="4">4 — Very good</option>
+              <option value="3">3 — Good</option>
+              <option value="2">2 — Fair</option>
+              <option value="1">1 — Poor</option>
+            </select>
+            <label for="zerqilo-review-text-${escapeBookingValue(booking.id)}">Your review</label>
+            <textarea id="zerqilo-review-text-${escapeBookingValue(booking.id)}" name="reviews_text" rows="3" required></textarea>
+            <p class="zerqilo-review-message" id="zerqilo-review-message-${escapeBookingValue(booking.id)}" role="status" aria-live="polite"></p>
+            <button type="submit" id="zerqilo-review-submit-${escapeBookingValue(booking.id)}">Submit Review</button>
+          </form>
+        </div>
+      `;
+    }
+  }
 
   const historyForBooking =
     statusHistoryByBooking.get(String(booking.id)) || [];
@@ -2426,6 +2519,7 @@ list.innerHTML = bookings.map(booking => {
           <strong>Status timeline</strong>
           ${statusTimelineHTML}
         </div>
+        ${reviewSectionHTML}
         <div style="margin-top:12px;">
   <button
     type="button"
@@ -2450,6 +2544,16 @@ list.innerHTML = bookings.map(booking => {
   `;
 
 }).join("");
+list.querySelectorAll(".zerqilo-review-form").forEach(form => {
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const bookingId = form.dataset.bookingId;
+    if (bookingId) {
+      zerqiloSubmitReview(bookingId);
+    }
+  });
+});
+
   document.querySelectorAll(".zerqilo-booking-tab").forEach(tab => {
     tab.onclick = () => {
       const selectedStatus = tab.dataset.status;
@@ -2471,6 +2575,99 @@ list.innerHTML = bookings.map(booking => {
     };
   });  
 
+}
+
+async function zerqiloSubmitReview(bookingId) {
+  const bookingKey = String(bookingId);
+  const form = document.getElementById(`zerqilo-review-form-${bookingKey}`);
+  const message = document.getElementById(`zerqilo-review-message-${bookingKey}`);
+  const submitButton = document.getElementById(`zerqilo-review-submit-${bookingKey}`);
+
+  if (!form || !message || !submitButton) {
+    console.error("Review form elements not found for booking:", bookingId);
+    return;
+  }
+
+  if (zerqiloReviewSubmissionsInProgress.has(bookingKey)) {
+    return;
+  }
+
+  const formData = new FormData(form);
+  const rating = Number(formData.get("rating"));
+  const reviewsText = String(formData.get("reviews_text") || "").trim();
+
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    message.textContent = "Please select a rating from 1 to 5.";
+    return;
+  }
+
+  if (!reviewsText) {
+    message.textContent = "Please enter your review.";
+    return;
+  }
+
+  if (zerqiloReviewCustomerId === null) {
+    message.textContent = "Your customer profile could not be verified. Please refresh and try again.";
+    return;
+  }
+
+  zerqiloReviewSubmissionsInProgress.add(bookingKey);
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
+  message.textContent = "Submitting your review...";
+
+  let noticeText = "";
+
+  try {
+    const { error } = await supabaseClient
+      .from("reviews")
+      .insert({
+        booking_id: bookingId,
+        customer_id: zerqiloReviewCustomerId,
+        rating,
+        reviews_text: reviewsText,
+        status: "pending",
+        admin_reply: null
+      });
+
+    if (error) {
+      console.error("Review submission error:", error);
+      if (error.code === "23505") {
+        noticeText = "A review has already been submitted for this booking.";
+      } else {
+        message.textContent = "Your review could not be saved. Please try again.";
+        return;
+      }
+    } else {
+      noticeText = "Thank you! Your review was submitted and is pending moderation.";
+    }
+  } catch (error) {
+    console.error("Review submission request failed:", error);
+    message.textContent = "Your review could not be saved. Please try again.";
+    return;
+  } finally {
+    zerqiloReviewSubmissionsInProgress.delete(bookingKey);
+    if (submitButton.isConnected) {
+      submitButton.disabled = false;
+      submitButton.textContent = "Submit Review";
+    }
+  }
+
+  try {
+    await zerqiloShowMyBookings();
+  } catch (refreshError) {
+    console.error("Booking review refresh error:", refreshError);
+  }
+
+  const list = document.getElementById("zerqilo-bookings-list");
+  if (list) {
+    const notice = document.createElement("p");
+    notice.className = "zerqilo-review-notice";
+    notice.setAttribute("role", "status");
+    notice.setAttribute("aria-live", "polite");
+    notice.textContent = noticeText;
+    list.prepend(notice);
+  }
 }
 
 async function zerqiloViewBookingDetails(bookingId) {
