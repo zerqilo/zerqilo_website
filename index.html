@@ -780,7 +780,19 @@ async function zerqiloUpdatePassword(){
 
     newPasswordInput.value = "";
     confirmPasswordInput.value = "";
-    message.textContent = "Your password was updated successfully.";
+    const { error: signOutError } =
+      await supabaseClient.auth.signOut({ scope: "local" });
+
+    if (signOutError) {
+      console.error("Password update sign-out error:", signOutError);
+      message.textContent =
+        "Password was updated, but sign-out failed. Please close this page before continuing.";
+      return;
+    }
+
+    zerqiloShowAuth("login");
+    document.getElementById("zerqiloAuthMessage").textContent =
+      "Password updated successfully. Please log in with your new password.";
   }catch(error){
     console.error("Password update failed:", error);
     const detail = error instanceof Error ? error.message : String(error);
@@ -1776,6 +1788,45 @@ function proceedToBooking() {
       ></textarea>
      </textarea>
 
+      <label style="font-weight:bold;">
+        City
+      </label>
+
+      <input
+        id="zerqilo-booking-city"
+        type="text"
+        placeholder="Enter your city"
+        style="
+          width:100%;
+          padding:13px;
+          margin-top:7px;
+          margin-bottom:18px;
+          border:1px solid #ddd;
+          border-radius:10px;
+          box-sizing:border-box;
+        "
+      >
+
+      <label style="font-weight:bold;">
+        PIN Code
+      </label>
+
+      <input
+        id="zerqilo-booking-pincode"
+        type="text"
+        inputmode="numeric"
+        placeholder="Enter 6-digit PIN Code"
+        style="
+          width:100%;
+          padding:13px;
+          margin-top:7px;
+          margin-bottom:18px;
+          border:1px solid #ddd;
+          border-radius:10px;
+          box-sizing:border-box;
+        "
+      >
+
       <div style="
         margin-top:6px;
         margin-bottom:20px;
@@ -1919,6 +1970,12 @@ function proceedToBooking() {
       const address =
         document.getElementById("zerqilo-booking-address").value.trim();
 
+      const cityValue =
+        document.getElementById("zerqilo-booking-city").value.trim();
+
+      const pincodeValue =
+        document.getElementById("zerqilo-booking-pincode").value.trim();
+
       if (!date) {
         alert("Please select a date.");
         return;
@@ -1931,6 +1988,21 @@ function proceedToBooking() {
 
       if (!address) {
         alert("Please enter your service address.");
+        return;
+      }
+
+      if (!cityValue) {
+        alert("Please enter your city.");
+        return;
+      }
+
+      if (!pincodeValue) {
+        alert("Please enter your PIN Code.");
+        return;
+      }
+
+      if (!/^\d{6}$/.test(pincodeValue)) {
+        alert("Please enter a valid 6-digit PIN Code.");
         return;
       }
       
@@ -1983,6 +2055,8 @@ const totalAmount = zerqiloCart.reduce(
             booking_date: date,
             booking_time: time,
             address: address,
+            city: cityValue,
+            pincode: pincodeValue,
             total_amount: totalAmount,
             status: "pending"
           })
@@ -2139,6 +2213,14 @@ console.log("ZERQILO My Booking Items:", bookingItems);
     return;
   }
 
+  const escapeBookingValue = value =>
+    String(value).replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "\"": "&quot;",
+      "'": "&#39;"
+    })[character]);
   
 list.innerHTML = bookings.map(booking => {
 
@@ -2239,6 +2321,16 @@ list.innerHTML = bookings.map(booking => {
       <div style="margin-top:6px;">
         <strong>Address:</strong>
         ${booking.address || "-"}
+      </div>
+
+      <div style="margin-top:6px;">
+        <strong>City:</strong>
+        ${escapeBookingValue(booking.city || "-")}
+      </div>
+
+      <div style="margin-top:6px;">
+        <strong>PIN Code:</strong>
+        ${escapeBookingValue(booking.pincode || "-")}
       </div>
 
       <div style="margin-top:18px;">
