@@ -240,6 +240,13 @@ footer { padding: 26px 0; background: #071a2a; color: #eef2f1; }
   box-shadow: 0 8px 24px rgba(16, 43, 67, .05);
 }
 #zerqilo-bookings-list > div[data-booking-status] button { border-radius: 5px !important; background: var(--navy) !important; }
+#zerqilo-bookings-list .zerqilo-status-timeline { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+#zerqilo-bookings-list .zerqilo-status-timeline-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; padding: 7px 0; border-bottom: 1px solid var(--line); }
+#zerqilo-bookings-list .zerqilo-status-timeline-time { color: var(--muted); font-size: 13px; text-align: right; white-space: nowrap; }
+@media (max-width: 560px) {
+  #zerqilo-bookings-list .zerqilo-status-timeline-entry { grid-template-columns: 1fr; gap: 2px; }
+  #zerqilo-bookings-list .zerqilo-status-timeline-time { text-align: left; white-space: normal; }
+}
 
 #zerqilo-service-options,
 #zerqilo-booking-cart,
@@ -2191,7 +2198,33 @@ async function zerqiloShowMyBookings() {
   }
 
   console.log("ZERQILO My Bookings:", bookings);
+  if (!bookings || bookings.length === 0) {
+    list.innerHTML = "<p style='color:#666;'>You have no bookings yet.</p>";
+    return;
+  }
+
 const bookingIds = bookings.map(booking => booking.id);
+
+const { data: statusHistory, error: statusHistoryError } =
+  await supabaseClient
+    .from("booking_status_history")
+    .select("booking_id,status,created_at")
+    .in("booking_id", bookingIds)
+    .order("created_at", { ascending: true });
+
+const statusHistoryByBooking = new Map();
+
+if (statusHistoryError) {
+  console.error("Booking status history fetch error:", statusHistoryError);
+} else {
+  (statusHistory || []).forEach(event => {
+    const bookingKey = String(event.booking_id);
+    if (!statusHistoryByBooking.has(bookingKey)) {
+      statusHistoryByBooking.set(bookingKey, []);
+    }
+    statusHistoryByBooking.get(bookingKey).push(event);
+  });
+}
 
 const { data: bookingItems, error: bookingItemsError } =
   await supabaseClient
@@ -2208,10 +2241,6 @@ console.log("ZERQILO My Booking Items:", bookingItems);
   "ZERQILO Booking 34 Items:",
   (bookingItems || []).filter(item => Number(item.booking_id) === 34)
 ); 
-  if (!bookings || bookings.length === 0) {
-    list.innerHTML = "<p style='color:#666;'>You have no bookings yet.</p>";
-    return;
-  }
 
   const escapeBookingValue = value =>
     String(value).replace(/[&<>"']/g, character => ({
@@ -2223,6 +2252,42 @@ console.log("ZERQILO My Booking Items:", bookingItems);
     })[character]);
   
 list.innerHTML = bookings.map(booking => {
+
+  const historyForBooking =
+    statusHistoryByBooking.get(String(booking.id)) || [];
+  const statusLabels = {
+    pending: "Pending",
+    accepted: "Accepted",
+    "in progress": "In Progress",
+    completed: "Completed",
+    cancelled: "Cancelled"
+  };
+  const statusTimelineHTML = historyForBooking.length
+    ? historyForBooking.map(event => {
+        const statusKey = String(event.status || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[\s_-]+/g, " ");
+        const statusLabel = statusLabels[statusKey] ||
+          escapeBookingValue(event.status || "-");
+        const timestamp = event.created_at
+          ? new Date(event.created_at)
+          : null;
+        const dateTimeLabel = !timestamp || Number.isNaN(timestamp.getTime())
+          ? "Date unavailable"
+          : timestamp.toLocaleString(undefined, {
+              dateStyle: "medium",
+              timeStyle: "short"
+            });
+
+        return `
+          <div class="zerqilo-status-timeline-entry">
+            <strong>${statusLabel}</strong>
+            <time class="zerqilo-status-timeline-time">${dateTimeLabel}</time>
+          </div>
+        `;
+      }).join("")
+    : `<div style="margin-top:8px;color:#666;">No status history recorded yet</div>`;
 
   const itemsForBooking = (bookingItems || []).filter(
     item => Number(item.booking_id) === Number(booking.id)
@@ -2357,6 +2422,10 @@ list.innerHTML = bookings.map(booking => {
       <div style="margin-top:8px;">
         <strong>Status:</strong>
         ${booking.status || "-"}
+        <div class="zerqilo-status-timeline">
+          <strong>Status timeline</strong>
+          ${statusTimelineHTML}
+        </div>
         <div style="margin-top:12px;">
   <button
     type="button"
